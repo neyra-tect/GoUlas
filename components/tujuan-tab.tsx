@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { DaunJati } from "./doodles";
+import { daftarSubbab, warnaKelas } from "@/lib/subbab";
 import { cn } from "@/lib/cn";
 
 const tujuan = [
@@ -80,13 +80,19 @@ export function TujuanTab() {
                 document.getElementById(`tab-${tujuan[n].huruf}`)?.focus();
               }
             }}
-            className="relative isolate flex size-16 items-center justify-center rounded-full"
+            className={cn(
+              "relative isolate flex size-16 items-center justify-center rounded-full border transition-colors",
+              pilih === i ? "border-transparent text-malam" : "border-white/15 text-redup hover:border-white/35 hover:text-krem",
+            )}
           >
-            <DaunJati className={cn("absolute inset-0 size-full", pilih === i ? "text-jati" : "text-kayu/40")} />
             {pilih === i ? (
-              <motion.span layoutId="daun-aktif" className="absolute inset-2 -z-10 rounded-full bg-lampu" />
+              <motion.span
+                layoutId="lentera-aktif"
+                className={cn("absolute inset-0 -z-10 rounded-full", warnaKelas[daftarSubbab[i].warna].isi, warnaKelas[daftarSubbab[i].warna].cahaya)}
+                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+              />
             ) : null}
-            <span className="relative text-xl font-extrabold">{x.huruf}</span>
+            <span className="relative font-serif text-2xl">{x.huruf}</span>
             <span className="sr-only">Subbab {x.huruf}</span>
           </button>
         ))}
@@ -100,14 +106,14 @@ export function TujuanTab() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2 }}
-            className="rounded-2xl border-2 border-kayu bg-white p-5"
+            className="kaca-tipis rounded-3xl p-6"
           >
-            <p className="text-sm font-bold uppercase tracking-wider text-aksen">Subbab {t.huruf}</p>
-            <h3 className="mt-1 text-xl font-extrabold">{t.judul}</h3>
-            <ol className="mt-4 space-y-3">
+            <p className={cn("label-kecil", warnaKelas[daftarSubbab[pilih].warna].teks)}>Subbab {t.huruf}</p>
+            <h3 className="mt-2 font-serif text-2xl">{t.judul}</h3>
+            <ol className="mt-5 space-y-4">
               {t.tp.map((p) => (
                 <li key={p.no} className="flex gap-3">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-api font-extrabold">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emas to-api font-bold text-malam">
                     {p.no}
                   </span>
                   <span>

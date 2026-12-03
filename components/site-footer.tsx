@@ -1,27 +1,24 @@
 import Link from "next/link";
-import { BukitKendeng, DaunJati, Gelombang } from "./doodles";
-import { PompaAngguk } from "./pompa-angguk";
+import { LogoApi } from "./doodles";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 text-white">
-      <div className="relative">
-        <BukitKendeng className="block h-12 w-full text-jati" />
-        <PompaAngguk className="absolute bottom-8 right-[8%] h-20 w-28 text-jati sm:h-24 sm:w-32" />
-      </div>
-      <div className="bg-jati">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-10 pt-6 sm:grid-cols-[1.4fr_1fr]">
+    <footer className="relative z-10 mt-28 px-3 pb-4 sm:px-5">
+      <div className="kaca mx-auto max-w-6xl rounded-[2rem] px-6 py-10 sm:px-10">
+        <div className="grid gap-10 sm:grid-cols-[1.4fr_1fr]">
           <div>
-            <p className="text-2xl font-extrabold" translate="no">
-              GoUlas
+            <p className="flex items-center gap-2.5">
+              <LogoApi className="h-9 w-7" />
+              <span className="font-serif text-3xl font-semibold" translate="no">
+                GoUlas
+              </span>
             </p>
-            <p className="mt-1 max-w-md text-white/90">
+            <p className="mt-3 max-w-md text-redup">
               Media belajar mengulas karya fiksi untuk siswa kelas VIII SMP, bersama Legenda Asal Usul Bojonegoro.
             </p>
-            <Gelombang className="mt-4 h-4 w-40 text-white/60" />
           </div>
           <nav aria-label="Tautan kaki halaman">
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-1 font-semibold">
+            <ul className="grid grid-cols-2 gap-x-4 font-semibold">
               {[
                 ["/petunjuk", "Petunjuk"],
                 ["/tujuan", "Tujuan"],
@@ -30,7 +27,10 @@ export function SiteFooter() {
                 ["/profil", "Profil dan Pustaka"],
               ].map(([href, label]) => (
                 <li key={href}>
-                  <Link href={href} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+                  <Link
+                    href={href}
+                    className="inline-flex min-h-11 items-center text-redup transition-colors hover:text-emas"
+                  >
                     {label}
                   </Link>
                 </li>
@@ -38,12 +38,9 @@ export function SiteFooter() {
             </ul>
           </nav>
         </div>
-        <div className="border-t border-white/20">
-          <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-4 text-sm text-white/85">
-            <DaunJati className="h-5 w-4 text-white/70" />
-            <span>Legenda disadur dari Perpustakaan Digital Budaya Indonesia.</span>
-          </div>
-        </div>
+        <p className="mt-10 border-t border-white/10 pt-5 text-sm text-redup">
+          Legenda disadur dari Perpustakaan Digital Budaya Indonesia.
+        </p>
       </div>
     </footer>
   );

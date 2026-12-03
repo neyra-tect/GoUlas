@@ -54,9 +54,9 @@ export default function SubbabC() {
       }
       penjelasan={
         <>
-          <h3 className="text-xl font-extrabold">Cara menilai karya fiksi</h3>
+          <h3 className="font-serif text-2xl font-medium">Cara menilai karya fiksi</h3>
           <p>Menilai cerita berarti mengamati dua hal:</p>
-          <ul className="list-disc space-y-2 pl-6 marker:text-aksen">
+          <ul className="list-disc space-y-2 pl-6 marker:text-api">
             <li>
               <strong>Kelengkapan informasi:</strong> apakah penulis memberi informasi yang cukup sehingga kita bisa
               membayangkan ceritanya?
@@ -79,7 +79,7 @@ export default function SubbabC() {
           <Kotak warna="api" judul="Kalimat pemandu">
             <p className="text-lg font-semibold">Menurutku …, karena …, terbukti dari ….</p>
           </Kotak>
-          <h3 className="pt-2 text-xl font-extrabold">Kriteria penilaian</h3>
+          <h3 className="pt-4 font-serif text-2xl font-medium">Kriteria penilaian</h3>
           <Tabel
             caption="Kriteria penilaian"
             kepala={["Unsur", "Hal yang diamati"]}
@@ -103,12 +103,12 @@ export default function SubbabC() {
       contoh={
         <div className="space-y-4">
           {penilaian.map((p, i) => (
-            <div key={p.unsur} className="overflow-hidden rounded-2xl border-2 border-kayu bg-white">
-              <h3 className="bg-api px-4 py-2 text-lg font-extrabold">
+            <div key={p.unsur} className="kaca-tipis overflow-hidden rounded-2xl">
+              <h3 className="border-b border-white/10 bg-api/12 px-5 py-3 font-serif text-xl text-api">
                 {i + 1}. {p.unsur}
               </h3>
               <div className="grid gap-0 sm:grid-cols-2">
-                <div className="border-b-2 border-kayu/15 p-4 sm:border-b-0 sm:border-r-2">
+                <div className="border-b border-white/10 p-5 sm:border-b-0 sm:border-r">
                   <p className="text-sm font-bold uppercase tracking-wider text-jati">Kelebihan</p>
                   <p className="mt-1">{p.lebih}</p>
                 </div>

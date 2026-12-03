@@ -30,9 +30,12 @@ export function CicakPenjaga({ pesan, className }: { pesan: string[]; className?
         onClick={tekan}
         aria-expanded={buka}
         aria-controls={idPesan}
-        className="stiker group relative inline-flex size-16 shrink-0 items-center justify-center rounded-full bg-white"
+        className="group relative inline-flex size-16 shrink-0 items-center justify-center rounded-full border border-jati/40 bg-jati/10 shadow-[0_0_30px_-6px_rgb(95_211_154/0.6)] transition-transform hover:-translate-y-0.5"
       >
         <span className="sr-only">{buka ? "Petunjuk berikutnya dari cicak" : "Minta petunjuk dari cicak"}</span>
+        {!buka ? (
+          <span aria-hidden="true" className="animate-denyut absolute -inset-1 rounded-full border border-jati/40" />
+        ) : null}
         <motion.span
           key={ketuk}
           className="block text-jati"
@@ -52,9 +55,9 @@ export function CicakPenjaga({ pesan, className }: { pesan: string[]; className?
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 8 }}
               transition={{ duration: 0.2 }}
-              className="relative rounded-2xl border-2 border-kayu bg-white px-4 py-3"
+              className="relative rounded-2xl rounded-tl-sm border border-jati/30 bg-jati/8 px-4 py-3"
             >
-              <p className="text-xs font-bold uppercase tracking-wider text-jati">Kata cicak</p>
+              <p className="label-kecil text-jati">Kata cicak</p>
               <p className="mt-1">{pesan[ke]}</p>
               {pesan.length > 1 ? (
                 <p className="mt-2 text-sm text-redup">

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { BukuPena } from "@/components/doodles";
 import { FormLatihan } from "@/components/form-latihan";
 import { ChecklistApi } from "@/components/interaktif/checklist-api";
 import { TombolBacaUlang } from "@/components/legenda";
-import { Bagian, Kotak, PageHero } from "@/components/ui";
+import { Reveal } from "@/components/reveal";
+import { Bagian, Kotak, PageHero, PanelIsi } from "@/components/ui";
 import { formResensi } from "@/lib/subbab";
 
 export const metadata: Metadata = { title: "Ruang Menulis" };
@@ -23,46 +23,49 @@ const kolom = [
 export default function RuangMenulis() {
   return (
     <>
-      <PageHero
-        warna="api"
-        label="Akhir perjalanan"
-        judul="Ruang Menulis"
-        hiasan={<BukuPena className="hidden h-24 w-32 shrink-0 text-kayu sm:block" />}
-      >
+      <PageHero warna="api" label="Akhir perjalanan" judul="Ruang Menulis">
         <p>Tulis resensi Legenda Asal Usul Bojonegoro dengan pendapatmu sendiri.</p>
-        <div className="mt-5">
+        <div className="mt-6">
           <TombolBacaUlang />
         </div>
       </PageHero>
 
-      <div className="mx-auto max-w-3xl space-y-14 px-4 pt-10">
-        <Bagian judul="Yang akan kalian isi">
-          <p>Form resensi mengikuti lembar penilaian di Subbab E. Setiap kolom punya kalimat pemandu.</p>
-          <ol className="grid gap-2 sm:grid-cols-2">
-            {kolom.map((k, i) => (
-              <li key={k.nama} className="rounded-2xl border-2 border-kayu bg-white p-4">
-                <span className="text-sm font-bold text-aksen">Kolom {i + 1}</span>
-                <span className="block font-extrabold">{k.nama}</span>
-                {k.pemandu ? <span className="mt-1 block text-[15px] italic text-redup">{k.pemandu}</span> : null}
-              </li>
-            ))}
-          </ol>
-        </Bagian>
+      <div className="px-3 sm:px-5">
+        <PanelIsi>
+          <div className="space-y-20">
+            <Bagian judul="Yang akan kalian isi">
+              <p>Form resensi mengikuti lembar penilaian di Subbab E. Setiap kolom punya kalimat pemandu.</p>
+              <ol className="grid gap-3 sm:grid-cols-2">
+                {kolom.map((k, i) => (
+                  <li key={k.nama}>
+                    <Reveal jeda={(i % 2) * 0.05} className="h-full">
+                      <div className="kaca-tipis h-full rounded-2xl p-5">
+                        <span className="label-kecil text-api">Kolom {i + 1}</span>
+                        <span className="mt-1 block font-serif text-xl">{k.nama}</span>
+                        {k.pemandu ? <span className="mt-1 block text-[15px] italic text-redup">{k.pemandu}</span> : null}
+                      </div>
+                    </Reveal>
+                  </li>
+                ))}
+              </ol>
+            </Bagian>
 
-        <Bagian judul="Checklist sebelum mengirim">
-          <p>Baca ulang tulisanmu. Nyalakan semua api sebelum menekan Kirim.</p>
-          <ChecklistApi />
-        </Bagian>
+            <Bagian judul="Checklist sebelum mengirim">
+              <p>Baca ulang tulisanmu. Nyalakan semua api sebelum menekan Kirim.</p>
+              <ChecklistApi />
+            </Bagian>
 
-        <Bagian judul="Form resensi">
-          <FormLatihan url={formResensi} judul="Form Resensi" tinggi={1400} />
-          <Kotak warna="sungai" judul="Setelah mengirim">
-            <p>
-              Guru membaca resensimu lewat Google Sheets, lalu memberi komentar di kelas. Tidak ada skor otomatis untuk
-              resensi.
-            </p>
-          </Kotak>
-        </Bagian>
+            <Bagian judul="Form resensi">
+              <FormLatihan url={formResensi} judul="Form Resensi" tinggi={1400} />
+              <Kotak warna="sungai" judul="Setelah mengirim">
+                <p>
+                  Guru membaca resensimu lewat Google Sheets, lalu memberi komentar di kelas. Tidak ada skor otomatis
+                  untuk resensi.
+                </p>
+              </Kotak>
+            </Bagian>
+          </div>
+        </PanelIsi>
       </div>
     </>
   );

@@ -25,7 +25,7 @@ export default function SubbabA() {
       }
       penjelasan={
         <>
-          <h3 className="text-xl font-extrabold">Apa itu karya fiksi?</h3>
+          <h3 className="font-serif text-2xl font-medium">Apa itu karya fiksi?</h3>
           <p>
             Karya fiksi adalah cerita rekaan, yaitu cerita yang lahir dari imajinasi pengarang. Pengarang memadukan
             perasaan dan pikirannya untuk menciptakan tokoh, tempat, dan peristiwa. Walaupun rekaan, cerita fiksi sering
@@ -40,7 +40,7 @@ export default function SubbabA() {
               ["Contoh", "Cerpen, novel, dongeng, legenda", "Berita, biografi, buku sejarah"],
             ]}
           />
-          <h3 className="pt-2 text-xl font-extrabold">Jenis karya fiksi</h3>
+          <h3 className="pt-4 font-serif text-2xl font-medium">Jenis karya fiksi</h3>
           <Daftar
             butir={[
               <>
@@ -61,7 +61,7 @@ export default function SubbabA() {
               </>,
             ]}
           />
-          <h3 className="pt-2 text-xl font-extrabold">Mengenal legenda</h3>
+          <h3 className="pt-4 font-serif text-2xl font-medium">Mengenal legenda</h3>
           <p>Legenda adalah cerita rakyat yang diwariskan turun-temurun dan dipercaya masyarakat pernah terjadi. Ciri-cirinya:</p>
           <Daftar
             butir={[

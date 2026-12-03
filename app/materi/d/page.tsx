@@ -17,8 +17,8 @@ export default function SubbabD() {
         <>
           <p>Bandingkan dua kalimat ini:</p>
           <div className="grid gap-3 sm:grid-cols-2">
-            <p className="rounded-2xl border-2 border-kayu bg-white p-4 text-lg font-semibold">“Kotak itu berat.”</p>
-            <p className="rounded-2xl border-2 border-kayu bg-white p-4 text-lg font-semibold">
+            <p className="kaca-tipis rounded-2xl p-5 font-serif text-xl">“Kotak itu berat.”</p>
+            <p className="kaca-tipis rounded-2xl p-5 font-serif text-xl">
               “Ia mengizinkannya dengan berat hati.”
             </p>
           </div>
@@ -31,7 +31,7 @@ export default function SubbabD() {
       }
       penjelasan={
         <>
-          <h3 className="text-xl font-extrabold">Denotasi dan konotasi</h3>
+          <h3 className="font-serif text-2xl font-medium">Denotasi dan konotasi</h3>
           <p>
             <strong>Makna denotatif</strong> adalah makna yang sebenarnya, lugas, dan sesuai yang tertulis di kamus.
           </p>

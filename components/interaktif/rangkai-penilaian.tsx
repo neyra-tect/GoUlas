@@ -3,7 +3,7 @@
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { RotateCcw } from "lucide-react";
 import { useState } from "react";
-import { ApiKayangan } from "../doodles";
+import { LogoApi } from "../doodles";
 import { UmpanBalik } from "./umpan-balik";
 import { cn } from "@/lib/cn";
 
@@ -61,7 +61,10 @@ export function RangkaiPenilaian() {
               setR(i);
               setTerpasang([]);
             }}
-            className={cn("stiker min-h-11 rounded-full px-4 text-sm font-bold", r === i ? "bg-api" : "bg-white")}
+            className={cn(
+              "min-h-11 rounded-full border px-4 text-sm font-bold transition-all",
+              r === i ? "border-api bg-api text-malam" : "border-white/15 bg-white/4 hover:border-white/30",
+            )}
           >
             Ronde {i + 1}: {x.unsur}
           </button>
@@ -69,22 +72,22 @@ export function RangkaiPenilaian() {
       </div>
 
       <LayoutGroup id={`ronde-${r}`}>
-        <div className="rounded-2xl border-2 border-kayu bg-white p-4">
-          <p className="text-sm font-bold uppercase tracking-wider text-redup">Kalimat penilaianmu</p>
+        <div className="kaca-tipis rounded-2xl p-5">
+          <p className="label-kecil text-redup">Kalimat penilaianmu</p>
           <ol className="mt-3 space-y-2">
             {urutan.map((peran, i) => {
               const k = terpasang[i];
               return (
                 <li key={peran} className="flex min-h-14 flex-col gap-1 sm:flex-row sm:items-stretch sm:gap-2">
-                  <span className="flex shrink-0 items-center text-sm font-bold text-aksen sm:w-24">{i + 1}. {peran}</span>
+                  <span className="flex shrink-0 items-center text-sm font-bold text-api sm:w-24">{i + 1}. {peran}</span>
                   {k === undefined ? (
-                    <span className="flex flex-1 items-center rounded-xl border-2 border-dashed border-kayu/40 px-3 text-sm text-redup">
+                    <span className="flex flex-1 items-center rounded-xl border border-dashed border-white/20 px-3 text-sm text-redup">
                       Kosong
                     </span>
                   ) : (
                     <motion.span
                       layoutId={`keping-${k}`}
-                      className="flex flex-1 items-center rounded-xl border-2 border-kayu bg-api-muda px-3 py-2"
+                      className="flex flex-1 items-center rounded-xl border border-api/40 bg-api/12 px-3 py-2"
                     >
                       {soal.keping[k].teks}
                     </motion.span>
@@ -103,9 +106,9 @@ export function RangkaiPenilaian() {
                   layoutId={`keping-${k}`}
                   type="button"
                   onClick={() => pasang(k)}
-                  className="stiker flex min-h-12 w-full items-center gap-3 rounded-xl bg-api px-4 py-2 text-left font-semibold"
+                  className="flex min-h-12 w-full items-center gap-3 rounded-xl bg-gradient-to-r from-[#ff9a4d] to-[#f0582b] px-4 py-2 text-left font-semibold text-malam shadow-[0_10px_30px_-12px_rgb(255_122_47/0.9)] transition-transform hover:-translate-y-0.5"
                 >
-                  <span aria-hidden="true" className="inline-block size-3 shrink-0 rounded-full bg-lampu ring-2 ring-kayu" />
+                  <span aria-hidden="true" className="inline-block size-3 shrink-0 rounded-full bg-emas shadow-[0_0_10px_2px_rgb(255_207_112/0.9)]" />
                   {kp.teks}
                 </motion.button>
               </li>
@@ -122,9 +125,9 @@ export function RangkaiPenilaian() {
               initial={{ opacity: 0, scale: 0.6 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              className="flex items-center gap-4 rounded-2xl border-2 border-kayu bg-jati-muda p-4"
+              className="flex items-center gap-4 rounded-2xl border border-jati/40 bg-jati/10 p-4"
             >
-              <ApiKayangan className="h-16 w-12 shrink-0" />
+              <LogoApi className="animate-melayang h-14 w-11 shrink-0 drop-shadow-[0_0_18px_rgb(255_138_61/0.9)]" />
               <p>
                 <strong>Tiga bara menyatu menjadi api.</strong> Penilaianmu lengkap: ada pendapat, alasan, dan bukti dari
                 teks.
@@ -141,7 +144,7 @@ export function RangkaiPenilaian() {
           <button
             type="button"
             onClick={() => setTerpasang([])}
-            className="stiker inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-bold"
+            className="tombol tombol-kaca min-h-11 text-sm"
           >
             <RotateCcw className="size-4" aria-hidden="true" />
             Susun ulang

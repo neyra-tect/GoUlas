@@ -4,14 +4,15 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { motion, useScroll } from "motion/react";
 import { BookOpen, X } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
-import { Mahkota } from "./doodles";
 import { judulLegenda, paragrafLegenda, sumberLegenda } from "@/lib/legenda";
 
 function IsiLegenda() {
   return (
     <>
       {paragrafLegenda.map((p, i) => (
-        <p key={i}>{p}</p>
+        <p key={i} className={i === 0 ? "first-letter:float-left first-letter:mr-2 first-letter:font-serif first-letter:text-6xl first-letter:leading-[0.9] first-letter:text-[#a8470f]" : undefined}>
+          {p}
+        </p>
       ))}
     </>
   );
@@ -20,15 +21,14 @@ function IsiLegenda() {
 /* Selendang sutra ungu Dewi Setyowati memanjang mengikuti seberapa jauh legenda dibaca. */
 function Selendang({ progres }: { progres: ReturnType<typeof useScroll>["scrollYProgress"] }) {
   return (
-    <div className="sticky top-16 z-10 -mx-5 border-b-2 border-kayu bg-white/95 px-5 py-2 sm:-mx-8 sm:px-8">
+    <div className="sticky top-[9rem] z-10 -mx-6 border-b border-tinta/10 bg-kertas/95 px-6 py-2.5 sm:top-[9.5rem] sm:-mx-12 sm:px-12">
       <div className="flex items-center gap-3">
-        <span className="shrink-0 text-xs font-bold uppercase tracking-wider text-redup">Selendang baca</span>
-        <div className="relative h-4 flex-1 overflow-hidden rounded-full bg-pasir-tua">
-          <motion.div className="absolute inset-0 origin-left" style={{ scaleX: progres }}>
-            <svg viewBox="0 0 200 16" preserveAspectRatio="none" className="size-full" aria-hidden="true">
-              <path d="M0 4Q25 0 50 5T100 5T150 5T200 4V12Q175 16 150 11T100 11T50 11T0 12Z" className="fill-ungu" />
-            </svg>
-          </motion.div>
+        <span className="label-kecil shrink-0 text-tinta/75">Selendang baca</span>
+        <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-tinta/10">
+          <motion.div
+            className="absolute inset-0 origin-left rounded-full bg-gradient-to-r from-[#6b3fa0] via-[#9b5de5] to-[#c77dff]"
+            style={{ scaleX: progres }}
+          />
         </div>
       </div>
     </div>
@@ -40,16 +40,14 @@ export function LegendaBaca() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.8", "end 0.7"] });
 
   return (
-    <article ref={ref} aria-labelledby="judul-legenda" className="panel-baca px-5 pb-8 sm:px-8">
+    <article ref={ref} aria-labelledby="judul-legenda" className="kertas px-6 pb-10 sm:px-12">
       <Selendang progres={scrollYProgress} />
-      <div className="flex items-center gap-3 pt-6">
-        <Mahkota className="h-8 w-10 text-aksen" />
-        <h3 id="judul-legenda" className="text-2xl font-extrabold">
-          {judulLegenda}
-        </h3>
-      </div>
-      <p className="mt-1 text-sm text-redup">({sumberLegenda})</p>
-      <div className="mt-5 max-w-[68ch] space-y-4 text-[17px] leading-[1.8]">
+      <p className="label-kecil pt-8 text-[#a8470f]">Cerita rakyat Bojonegoro</p>
+      <h3 id="judul-legenda" className="mt-2 font-serif text-3xl font-medium sm:text-4xl">
+        {judulLegenda}
+      </h3>
+      <p className="mt-2 text-sm text-tinta/65">({sumberLegenda})</p>
+      <div className="mt-6 max-w-[66ch] space-y-5 font-serif text-[1.15rem] leading-[1.85]">
         <IsiLegenda />
       </div>
     </article>
@@ -62,26 +60,26 @@ export function TombolBacaUlang() {
 
   return (
     <Dialog.Root open={buka} onOpenChange={setBuka}>
-      <Dialog.Trigger className="stiker inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 font-bold text-kayu">
+      <Dialog.Trigger className="tombol tombol-kaca">
         <BookOpen className="size-5" aria-hidden="true" />
         Baca Ulang Legenda
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-kayu/50" />
-        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col border-l-2 border-kayu bg-white focus:outline-none">
-          <div className="flex items-start justify-between gap-4 border-b-2 border-kayu bg-pasir px-5 py-4">
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-malam/80" />
+        <Dialog.Content className="kertas fixed inset-y-2 right-2 z-50 flex w-[calc(100%-1rem)] max-w-xl flex-col overflow-hidden focus:outline-none">
+          <div className="flex items-start justify-between gap-4 border-b border-tinta/10 px-6 py-5">
             <div>
-              <Dialog.Title className="text-xl font-extrabold">{judulLegenda}</Dialog.Title>
-              <Dialog.Description className="text-sm text-redup">{sumberLegenda}</Dialog.Description>
+              <Dialog.Title className="font-serif text-2xl font-medium">{judulLegenda}</Dialog.Title>
+              <Dialog.Description className="text-sm text-tinta/65">{sumberLegenda}</Dialog.Description>
             </div>
             <Dialog.Close
-              className="stiker inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-white"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-tinta/15 hover:bg-tinta/5"
               aria-label="Tutup legenda"
             >
               <X className="size-5" aria-hidden="true" />
             </Dialog.Close>
           </div>
-          <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-6 text-[17px] leading-[1.8]">
+          <div className="flex-1 space-y-5 overflow-y-auto overscroll-contain px-6 py-6 font-serif text-[1.1rem] leading-[1.85]">
             <IsiLegenda />
           </div>
         </Dialog.Content>

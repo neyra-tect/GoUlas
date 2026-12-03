@@ -24,7 +24,7 @@ export default function SubbabB() {
       }
       penjelasan={
         <>
-          <h3 className="text-xl font-extrabold">1. Tokoh dan penokohan</h3>
+          <h3 className="font-serif text-2xl font-medium">1. Tokoh dan penokohan</h3>
           <p>Tokoh adalah pelaku dalam cerita. Penokohan adalah cara penulis menggambarkan watak tokoh.</p>
           <Daftar
             butir={[
@@ -33,7 +33,7 @@ export default function SubbabB() {
               "Watak tokoh ditemukan lewat penjelasan penulis, ucapan tokoh, perbuatan tokoh, dan pendapat tokoh lain.",
             ]}
           />
-          <h3 className="pt-2 text-xl font-extrabold">2. Latar</h3>
+          <h3 className="pt-4 font-serif text-2xl font-medium">2. Latar</h3>
           <p>Latar adalah keterangan tentang tempat, waktu, dan suasana terjadinya peristiwa.</p>
           <Daftar
             butir={[
@@ -42,13 +42,13 @@ export default function SubbabB() {
               "Suasana: rasakan keadaan yang tergambar, misalnya meriah, tegang, atau haru.",
             ]}
           />
-          <h3 className="pt-2 text-xl font-extrabold">3. Tema dan amanat</h3>
+          <h3 className="pt-4 font-serif text-2xl font-medium">3. Tema dan amanat</h3>
           <p>
             Tema adalah gagasan pokok yang mendasari cerita. Amanat adalah pesan yang ingin disampaikan penulis kepada
             pembaca. Untuk menemukan tema, temukan masalah utama, tanyakan “Cerita ini sebenarnya berbicara tentang
             apa?”, lalu rumuskan jawabannya dalam satu atau dua kata.
           </p>
-          <h3 className="pt-2 text-xl font-extrabold">4. Alur</h3>
+          <h3 className="pt-4 font-serif text-2xl font-medium">4. Alur</h3>
           <p>Alur adalah rangkaian peristiwa dari awal sampai akhir.</p>
           <Tabel
             caption="Tahap alur"
@@ -72,7 +72,7 @@ export default function SubbabB() {
       judulContoh="Contoh: Unsur dalam Legenda Asal Usul Bojonegoro"
       contoh={
         <>
-          <h3 className="text-xl font-extrabold">Tokoh dan penokohan</h3>
+          <h3 className="font-serif text-2xl font-medium">Tokoh dan penokohan</h3>
           <Tabel
             caption="Tokoh dan penokohan dalam legenda"
             kepala={["Pertanyaan", "Jawaban", "Bukti dalam cerita"]}
@@ -96,7 +96,7 @@ export default function SubbabB() {
               ],
             ]}
           />
-          <h3 className="pt-2 text-xl font-extrabold">Latar</h3>
+          <h3 className="pt-4 font-serif text-2xl font-medium">Latar</h3>
           <Tabel
             caption="Latar dalam legenda"
             kepala={["Jenis", "Jawaban", "Bukti"]}
@@ -119,7 +119,7 @@ export default function SubbabB() {
               akibatnya bisa berujung pada keputusan yang berat, jadi bicarakanlah masalah dengan hati tenang.
             </p>
           </Kotak>
-          <h3 className="pt-2 text-xl font-extrabold">Alur</h3>
+          <h3 className="pt-4 font-serif text-2xl font-medium">Alur</h3>
           <Tabel
             caption="Alur legenda"
             kepala={["Tahap", "Peristiwa"]}

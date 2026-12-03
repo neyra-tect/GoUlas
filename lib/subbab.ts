@@ -98,11 +98,51 @@ export function ambilSubbab(id: SubbabId) {
   };
 }
 
-export const warnaKelas: Record<Warna, { blok: string; teks: string; muda: string; garis: string }> = {
-  sungai: { blok: "bg-sungai", teks: "text-white", muda: "bg-sungai-muda", garis: "text-sungai" },
-  jati: { blok: "bg-jati", teks: "text-white", muda: "bg-jati-muda", garis: "text-jati" },
-  api: { blok: "bg-api", teks: "text-kayu", muda: "bg-api-muda", garis: "text-aksen" },
-  bata: { blok: "bg-bata", teks: "text-white", muda: "bg-bata-muda", garis: "text-bata" },
+export const ringkasSubbab: Record<SubbabId, string> = {
+  a: "Kenali fiksi dan baca legendanya sampai selesai.",
+  b: "Temukan tokoh, latar, tema, dan alur di dalam legenda.",
+  c: "Nilai cerita dengan pendapat, alasan, dan bukti.",
+  d: "Belah kata Bojonegara dan temukan makna konotatifnya.",
+  e: "Susun resensi lalu periksa dengan checklist.",
+};
+
+/* Warna lentera tiap subbab. Kelas Tailwind ditulis utuh supaya terbaca oleh pemindai kelas. */
+export const warnaKelas: Record<Warna, { teks: string; isi: string; latar: string; garis: string; cahaya: string }> = {
+  sungai: {
+    teks: "text-sungai",
+    isi: "bg-sungai text-malam",
+    latar: "bg-sungai/10",
+    garis: "border-sungai/35",
+    cahaya: "shadow-[0_0_40px_-8px_rgb(108_184_255/0.7)]",
+  },
+  jati: {
+    teks: "text-jati",
+    isi: "bg-jati text-malam",
+    latar: "bg-jati/10",
+    garis: "border-jati/35",
+    cahaya: "shadow-[0_0_40px_-8px_rgb(95_211_154/0.7)]",
+  },
+  api: {
+    teks: "text-api",
+    isi: "bg-api text-malam",
+    latar: "bg-api/10",
+    garis: "border-api/35",
+    cahaya: "shadow-[0_0_40px_-8px_rgb(255_138_61/0.7)]",
+  },
+  bata: {
+    teks: "text-bata",
+    isi: "bg-bata text-malam",
+    latar: "bg-bata/10",
+    garis: "border-bata/35",
+    cahaya: "shadow-[0_0_40px_-8px_rgb(255_125_125/0.7)]",
+  },
+};
+
+export const warnaHex: Record<Warna, string> = {
+  sungai: "#6cb8ff",
+  jati: "#5fd39a",
+  api: "#ff8a3d",
+  bata: "#ff7d7d",
 };
 
 export const checklistRevisi = [

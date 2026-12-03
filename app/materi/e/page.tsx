@@ -24,7 +24,7 @@ export default function SubbabE() {
       }
       penjelasan={
         <>
-          <h3 className="text-xl font-extrabold">Apa itu resensi?</h3>
+          <h3 className="font-serif text-2xl font-medium">Apa itu resensi?</h3>
           <p>
             Resensi adalah tulisan yang berisi penilaian terhadap sebuah karya, misalnya buku, film, atau cerita. Resensi
             memuat gambaran isi karya, kelebihan, dan kekurangannya. Tujuannya:
@@ -36,7 +36,7 @@ export default function SubbabE() {
               "menyampaikan penilaian penulis disertai alasan.",
             ]}
           />
-          <h3 className="pt-2 text-xl font-extrabold">Bagian-bagian resensi</h3>
+          <h3 className="pt-4 font-serif text-2xl font-medium">Bagian-bagian resensi</h3>
           <Tabel
             caption="Bagian resensi"
             kepala={["Bagian", "Isi"]}
@@ -48,7 +48,7 @@ export default function SubbabE() {
               ["Kesimpulan dan rekomendasi", "Pendapat akhir dan untuk siapa karya ini cocok"],
             ]}
           />
-          <h3 className="pt-2 text-xl font-extrabold">Langkah-langkah menulis resensi</h3>
+          <h3 className="pt-4 font-serif text-2xl font-medium">Langkah-langkah menulis resensi</h3>
           <ol className="grid gap-3">
             {[
               ["Isi lembar penilaian", "Catat dulu informasi penting dari cerita. Lembar ini menjadi bahan tulisan."],
@@ -58,12 +58,12 @@ export default function SubbabE() {
               ],
               ["Revisi dengan checklist", "Baca ulang tulisan kalian, lalu periksa dengan checklist revisi."],
             ].map(([judul, isi], i) => (
-              <li key={judul} className="flex gap-4 rounded-2xl border-2 border-kayu bg-white p-4">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-bata text-lg font-extrabold text-white">
+              <li key={judul} className="kaca-tipis flex gap-4 rounded-2xl p-5">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emas to-api font-serif text-lg text-malam">
                   {i + 1}
                 </span>
                 <span>
-                  <span className="block font-extrabold">Langkah {i + 1}: {judul}</span>
+                  <span className="block text-lg font-bold">Langkah {i + 1}: {judul}</span>
                   <span className="block">{isi}</span>
                 </span>
               </li>
@@ -74,7 +74,7 @@ export default function SubbabE() {
       judulContoh="Contoh: Resensi Legenda Asal Usul Bojonegoro"
       contoh={
         <>
-          <h3 className="text-xl font-extrabold">Lembar penilaian (Langkah 1)</h3>
+          <h3 className="font-serif text-2xl font-medium">Lembar penilaian (Langkah 1)</h3>
           <Tabel
             caption="Contoh lembar penilaian"
             kepala={["Yang dicatat", "Isi"]}
@@ -91,9 +91,9 @@ export default function SubbabE() {
               ["Pendapat akhir", "Layak dibaca untuk mengenal asal nama Bojonegoro"],
             ]}
           />
-          <h3 className="pt-2 text-xl font-extrabold">Resensi (Langkah 2)</h3>
-          <article className="panel-baca space-y-4 p-5 sm:p-8">
-            <h4 className="text-xl font-extrabold">Mengenal Asal Nama Bojonegoro lewat Sebuah Legenda</h4>
+          <h3 className="pt-4 font-serif text-2xl font-medium">Resensi (Langkah 2)</h3>
+          <article className="kertas space-y-4 p-6 sm:p-10">
+            <h4 className="font-serif text-2xl font-medium">Mengenal Asal Nama Bojonegoro lewat Sebuah Legenda</h4>
             <div className="max-w-[68ch] space-y-4 text-[17px] leading-[1.8]">
               <p>
                 Legenda Asal Usul Bojonegoro adalah cerita rakyat dari Bojonegoro yang menjelaskan bagaimana nama daerah
@@ -143,7 +143,7 @@ export default function SubbabE() {
             </p>
             <Link
               href="/ruang-menulis"
-              className="stiker mt-2 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 font-extrabold"
+              className="tombol tombol-api mt-3"
             >
               Buka Ruang Menulis
               <ArrowRight className="size-5" aria-hidden="true" />

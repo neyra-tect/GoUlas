@@ -16,7 +16,7 @@ const tombol = [
     id: "selesai",
     ikon: Check,
     label: "Tandai Selesai",
-    hasil: "Daun jati berguguran dan perahu bergeser di peta Materi. Progres tersimpan di HP atau laptop ini.",
+    hasil: "Lentera subbab itu menyala di sungai dan perahu bergeser di peta Materi. Progres tersimpan di HP atau laptop ini.",
   },
   {
     id: "jeda",
@@ -31,7 +31,7 @@ export function SimulasiTombol() {
   const aktif = tombol.find((t) => t.id === pilih);
 
   return (
-    <div className="rounded-3xl border-2 border-kayu bg-sungai-muda p-5">
+    <div className="rounded-3xl border border-sungai/30 bg-sungai/8 p-6">
       <p className="font-bold">Coba tekan tombol di bawah. Ini hanya latihan, tidak mengubah apa pun.</p>
       <div className="mt-4 flex flex-wrap gap-3">
         {tombol.map((t) => (
@@ -40,10 +40,7 @@ export function SimulasiTombol() {
             type="button"
             aria-pressed={pilih === t.id}
             onClick={() => setPilih(t.id)}
-            className={cn(
-              "stiker inline-flex min-h-12 items-center gap-2 rounded-full px-5 font-bold",
-              pilih === t.id ? "bg-lampu" : "bg-white",
-            )}
+            className={cn("tombol", pilih === t.id ? "tombol-api" : "tombol-kaca")}
           >
             <t.ikon className="size-5" aria-hidden="true" />
             {t.label}
@@ -58,7 +55,7 @@ export function SimulasiTombol() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="rounded-2xl border-2 border-kayu bg-white px-4 py-3"
+              className="rounded-2xl border border-white/12 bg-malam/50 px-4 py-3"
             >
               <strong>{aktif.label}:</strong> {aktif.hasil}
             </motion.p>

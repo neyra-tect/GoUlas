@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { KartuTilt } from "./kartu-tilt";
 import { Skor, UmpanBalik } from "./umpan-balik";
 import { cn } from "@/lib/cn";
 
@@ -37,34 +38,43 @@ export function PilahKartu() {
   const dijawab = pilihan.filter(Boolean).length;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <p>
         Pilah setiap kartu ke <strong>Fiksi</strong> atau <strong>Nonfiksi</strong>. Ingat: fiksi bersumber dari
         imajinasi pengarang, nonfiksi dari fakta dan data nyata.
       </p>
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <ul className="grid gap-4 sm:grid-cols-2">
         {kartu.map((k, i) => {
           const p = pilihan[i];
           return (
-            <li key={k.teks} className="flex flex-col gap-3 rounded-2xl border-2 border-kayu bg-white p-4">
-              <p className="font-bold">{k.teks}</p>
-              <div className="mt-auto flex gap-2" role="group" aria-label={`Pilih jenis untuk: ${k.teks}`}>
-                {(["Fiksi", "Nonfiksi"] as const).map((j) => (
-                  <button
-                    key={j}
-                    type="button"
-                    aria-pressed={p === j}
-                    onClick={() => setPilihan((s) => s.map((v, x) => (x === i ? j : v)))}
-                    className={cn(
-                      "stiker min-h-11 flex-1 rounded-xl px-3 font-bold",
-                      p === j ? (j === "Fiksi" ? "bg-sungai text-white" : "bg-lampu") : "bg-pasir",
-                    )}
-                  >
-                    {j}
-                  </button>
-                ))}
-              </div>
-              {p ? <UmpanBalik benar={p === k.jawab}>{k.alasan}</UmpanBalik> : null}
+            <li key={k.teks}>
+              <KartuTilt className="h-full rounded-2xl">
+                <div className="kaca-tipis flex h-full flex-col gap-4 rounded-2xl p-5">
+                  <p className="label-kecil text-redup">Kartu {i + 1}</p>
+                  <p className="-mt-2 font-serif text-xl leading-snug">{k.teks}</p>
+                  <div className="mt-auto grid grid-cols-2 gap-2" role="group" aria-label={`Pilih jenis untuk: ${k.teks}`}>
+                    {(["Fiksi", "Nonfiksi"] as const).map((j) => (
+                      <button
+                        key={j}
+                        type="button"
+                        aria-pressed={p === j}
+                        onClick={() => setPilihan((s) => s.map((v, x) => (x === i ? j : v)))}
+                        className={cn(
+                          "min-h-11 rounded-xl border px-3 font-bold transition-all",
+                          p === j
+                            ? j === "Fiksi"
+                              ? "border-sungai bg-sungai text-malam shadow-[0_0_24px_-6px_rgb(108_184_255/0.8)]"
+                              : "border-emas bg-emas text-malam shadow-[0_0_24px_-6px_rgb(255_207_112/0.8)]"
+                            : "border-white/15 bg-white/4 hover:border-white/30",
+                        )}
+                      >
+                        {j}
+                      </button>
+                    ))}
+                  </div>
+                  {p ? <UmpanBalik benar={p === k.jawab}>{k.alasan}</UmpanBalik> : null}
+                </div>
+              </KartuTilt>
             </li>
           );
         })}

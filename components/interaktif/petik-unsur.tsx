@@ -51,8 +51,13 @@ export function PetikUnsur() {
         {kutipan.map((k, i) => {
           const j = jawab[i];
           return (
-            <li key={k.teks} className="space-y-3 rounded-2xl border-2 border-kayu bg-white p-4">
-              <blockquote className="border-l-4 border-jati pl-3 italic">“{k.teks}”</blockquote>
+            <li key={k.teks} className="kaca-tipis space-y-4 rounded-2xl p-5">
+              <blockquote className="flex gap-3 font-serif text-lg italic leading-relaxed">
+                <span aria-hidden="true" className="font-serif text-4xl leading-none text-jati">
+                  “
+                </span>
+                <span>{k.teks}</span>
+              </blockquote>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label={`Unsur petikan ${i + 1}`}>
                 {pilihanUnsur.map((u) => (
                   <button
@@ -60,7 +65,12 @@ export function PetikUnsur() {
                     type="button"
                     aria-pressed={j === u}
                     onClick={() => setJawab((s) => s.map((v, x) => (x === i ? u : v)))}
-                    className={cn("stiker min-h-11 rounded-xl px-3 font-bold", j === u ? "bg-jati text-white" : "bg-pasir")}
+                    className={cn(
+                      "min-h-11 rounded-xl border px-3 font-bold transition-all",
+                      j === u
+                        ? "border-jati bg-jati text-malam shadow-[0_0_24px_-6px_rgb(95_211_154/0.8)]"
+                        : "border-white/15 bg-white/4 hover:border-white/30",
+                    )}
                   >
                     {u}
                   </button>

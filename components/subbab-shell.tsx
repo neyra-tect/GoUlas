@@ -3,10 +3,12 @@ import { ArrowLeft, ArrowRight, BookMarked, Lightbulb, ListChecks, PenLine, Spar
 import { CicakPenjaga } from "./cicak-penjaga";
 import { FormLatihan } from "./form-latihan";
 import { TombolBacaUlang } from "./legenda";
+import { NavBagian } from "./nav-bagian";
 import { Reveal } from "./reveal";
 import { TandaiSelesai } from "./tandai-selesai";
-import { Bagian, Daftar, PageHero } from "./ui";
-import { ambilSubbab, type SubbabId } from "@/lib/subbab";
+import { Bagian, Daftar, PageHero, PanelIsi } from "./ui";
+import { ambilSubbab, warnaKelas, type SubbabId } from "@/lib/subbab";
+import { cn } from "@/lib/cn";
 
 const lompatan = [
   ["tujuan", "Tujuan"],
@@ -42,118 +44,100 @@ export function SubbabShell({
   bacaUlang?: boolean;
 }) {
   const { subbab, sebelum, sesudah } = ambilSubbab(id);
+  const w = warnaKelas[subbab.warna];
 
   return (
     <>
       <PageHero warna={subbab.warna} label={`Materi · Subbab ${subbab.huruf}`} judul={subbab.judul} huruf={subbab.huruf}>
+        <p>{subbab.tujuan}</p>
         {bacaUlang ? (
-          <div className="mt-5">
+          <div className="mt-6">
             <TombolBacaUlang />
           </div>
         ) : null}
       </PageHero>
 
-      <nav aria-label="Bagian di halaman ini" className="mx-auto max-w-6xl px-4 pt-6">
-        <ul className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
-          {lompatan.map(([href, label]) => (
-            <li key={href} className="shrink-0">
-              <a
-                href={`#${href}`}
-                className="inline-flex min-h-11 items-center rounded-full border-2 border-kayu bg-white px-4 text-sm font-bold hover:bg-lampu"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <div className="px-3 sm:px-5">
+        <NavBagian bagian={lompatan} />
 
-      <div className="mx-auto max-w-3xl space-y-14 px-4 pt-8">
-        <Reveal>
-          <Bagian id="tujuan" ikon={Target} judul="Tujuan Pembelajaran">
-            <p className="text-lg">Setelah mempelajari bagian ini, {subbab.tujuan.charAt(0).toLowerCase() + subbab.tujuan.slice(1)}</p>
-          </Bagian>
-        </Reveal>
+        <PanelIsi className="mt-6">
+          <div className="space-y-20">
+            <Reveal>
+              <Bagian id="tujuan" ikon={Target} judul="Tujuan Pembelajaran">
+                <p className="text-lg">
+                  Setelah mempelajari bagian ini, {subbab.tujuan.charAt(0).toLowerCase() + subbab.tujuan.slice(1)}
+                </p>
+              </Bagian>
+            </Reveal>
 
-        <Reveal>
-          <Bagian id="ayo-berpikir" ikon={Lightbulb} judul="Ayo Berpikir">
-            {ayoBerpikir}
-            <CicakPenjaga pesan={cicak} className="pt-2" />
-          </Bagian>
-        </Reveal>
+            <Reveal>
+              <Bagian id="ayo-berpikir" ikon={Lightbulb} judul="Ayo Berpikir">
+                {ayoBerpikir}
+                <CicakPenjaga pesan={cicak} className="pt-2" />
+              </Bagian>
+            </Reveal>
 
-        <Bagian id="penjelasan" ikon={BookMarked} judul="Penjelasan">
-          {penjelasan}
-        </Bagian>
+            <Bagian id="penjelasan" ikon={BookMarked} judul="Penjelasan">
+              {penjelasan}
+            </Bagian>
 
-        <Bagian id="contoh" ikon={Sparkles} judul={judulContoh}>
-          {contoh}
-        </Bagian>
+            <Bagian id="contoh" ikon={Sparkles} judul={judulContoh}>
+              {contoh}
+            </Bagian>
 
-        <Bagian id="ayo-mencoba" judul={judulCoba} ikon={PenLine}>
-          {coba}
-        </Bagian>
+            <Bagian id="ayo-mencoba" judul={judulCoba} ikon={PenLine}>
+              {coba}
+            </Bagian>
 
-        <Bagian id="latihan" ikon={ListChecks} judul="Ayo Berlatih">
-          <p>
-            Kerjakan {subbab.jumlahSoal} soal pilihan ganda berikut. Tulis nama dan nomor absen, lalu tekan Kirim. Skor
-            dan pembahasan langsung muncul. Kalian tidak perlu masuk akun Google.
-          </p>
-          <FormLatihan url={subbab.form} judul={`Latihan Subbab ${subbab.huruf}`} />
-        </Bagian>
+            <Bagian id="latihan" ikon={ListChecks} judul="Ayo Berlatih">
+              <p>
+                Kerjakan {subbab.jumlahSoal} soal pilihan ganda berikut. Tulis nama dan nomor absen, lalu tekan Kirim. Skor
+                dan pembahasan langsung muncul. Kalian tidak perlu masuk akun Google.
+              </p>
+              <FormLatihan url={subbab.form} judul={`Latihan Subbab ${subbab.huruf}`} />
+            </Bagian>
 
-        <Reveal>
-          <Bagian id="rangkuman" judul="Rangkuman">
-            <div className="rounded-2xl border-2 border-kayu bg-white p-5">
-              <Daftar butir={rangkuman} />
-            </div>
-          </Bagian>
-        </Reveal>
+            <Reveal>
+              <Bagian id="rangkuman" judul="Rangkuman">
+                <div className={cn("rounded-2xl border p-6", w.garis, w.latar)}>
+                  <Daftar butir={rangkuman} />
+                </div>
+              </Bagian>
+            </Reveal>
 
-        <TandaiSelesai subbab={subbab} sesudah={sesudah} />
+            <TandaiSelesai subbab={subbab} sesudah={sesudah} />
+          </div>
+        </PanelIsi>
 
-        <nav aria-label="Subbab lain" className="grid gap-3 sm:grid-cols-2">
+        <nav aria-label="Subbab lain" className="mx-auto mt-6 grid max-w-4xl gap-3 sm:grid-cols-2">
           {sebelum ? (
             <Link
               href={`/materi/${sebelum.id}`}
-              className="stiker flex min-h-14 items-center gap-3 rounded-2xl bg-white px-4 py-3"
+              className="kaca group flex min-h-20 items-center gap-4 rounded-3xl px-5 py-4 transition-colors hover:border-white/25"
             >
-              <ArrowLeft className="size-5 shrink-0" aria-hidden="true" />
+              <ArrowLeft className="size-5 shrink-0 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
               <span>
-                <span className="block text-sm text-redup">Sebelumnya</span>
-                <span className="font-bold">
+                <span className="label-kecil block text-redup">Sebelumnya</span>
+                <span className="font-serif text-xl">
                   {sebelum.huruf}. {sebelum.judulPendek}
                 </span>
               </span>
             </Link>
           ) : (
-            <span />
+            <span className="hidden sm:block" />
           )}
-          {sesudah ? (
-            <Link
-              href={`/materi/${sesudah.id}`}
-              className="stiker flex min-h-14 items-center justify-end gap-3 rounded-2xl bg-white px-4 py-3 text-right"
-            >
-              <span>
-                <span className="block text-sm text-redup">Berikutnya</span>
-                <span className="font-bold">
-                  {sesudah.huruf}. {sesudah.judulPendek}
-                </span>
+          <Link
+            href={sesudah ? `/materi/${sesudah.id}` : "/ruang-menulis"}
+            className="kaca group flex min-h-20 items-center justify-end gap-4 rounded-3xl px-5 py-4 text-right transition-colors hover:border-white/25"
+          >
+            <span>
+              <span className="label-kecil block text-redup">Berikutnya</span>
+              <span className="font-serif text-xl">
+                {sesudah ? `${sesudah.huruf}. ${sesudah.judulPendek}` : "Ruang Menulis"}
               </span>
-              <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
-            </Link>
-          ) : (
-            <Link
-              href="/ruang-menulis"
-              className="stiker flex min-h-14 items-center justify-end gap-3 rounded-2xl bg-api px-4 py-3 text-right"
-            >
-              <span>
-                <span className="block text-sm">Berikutnya</span>
-                <span className="font-bold">Ruang Menulis</span>
-              </span>
-              <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
-            </Link>
-          )}
+            </span>
+            <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          </Link>
         </nav>
       </div>
     </>

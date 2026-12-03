@@ -1,50 +1,48 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
-import { ApiKayangan } from "./doodles";
+import { Flame } from "lucide-react";
+import { useDunia } from "@/lib/dunia";
+import { cn } from "@/lib/cn";
 
-/* Ketuk api Kayangan Api: api membesar dan menampilkan tujuan GoUlas. */
+/*
+ * Tombol pendamping api abadi di dunia 3D. Api juga bisa diketuk langsung di layar;
+ * tombol ini memastikan interaksinya bisa dipakai lewat keyboard dan pembaca layar.
+ */
 export function ApiBeranda() {
-  const [nyala, setNyala] = useState(false);
+  const besar = useDunia((s) => s.apiBesar);
+  const aturApi = useDunia((s) => s.aturApi);
+  const siap = useDunia((s) => s.siap);
 
   return (
-    <div className="flex flex-col items-center gap-3">
-      <motion.button
+    <div className="space-y-3">
+      <button
         type="button"
-        onClick={() => setNyala((n) => !n)}
-        aria-pressed={nyala}
-        aria-label={nyala ? "Kecilkan api Kayangan Api" : "Ketuk api Kayangan Api"}
-        className="rounded-full p-2"
-        animate={{ scale: nyala ? 1.18 : 1 }}
-        whileTap={{ scale: 0.94 }}
-        transition={{ type: "spring", stiffness: 260, damping: 14 }}
+        onClick={() => aturApi(!besar)}
+        aria-pressed={besar}
+        className={cn(
+          "group inline-flex min-h-11 items-center gap-2.5 rounded-full border px-4 text-sm font-semibold transition-colors",
+          besar ? "border-api/60 bg-api/15 text-emas" : "border-white/15 text-krem/85 hover:border-white/30",
+        )}
       >
-        <ApiKayangan className="h-40 w-32 sm:h-52 sm:w-40" />
-      </motion.button>
-      <div aria-live="polite" className="min-h-24 w-full max-w-xs text-center">
-        <AnimatePresence mode="wait" initial={false}>
-          {nyala ? (
+        <span className="relative flex size-5 items-center justify-center">
+          {!besar ? <span aria-hidden="true" className="animate-denyut absolute inset-0 rounded-full bg-api/40" /> : null}
+          <Flame className="relative size-4 text-api" aria-hidden="true" />
+        </span>
+        {besar ? "Kecilkan api abadi" : siap ? "Ketuk api abadi Kayangan Api" : "Nyalakan api abadi"}
+      </button>
+      <div aria-live="polite" className="min-h-0">
+        <AnimatePresence initial={false}>
+          {besar ? (
             <motion.p
-              key="tujuan"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="rounded-2xl border-2 border-kayu bg-white px-4 py-3 font-semibold text-kayu"
+              initial={{ opacity: 0, y: 8, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: 4 }}
+              className="max-w-md rounded-2xl border border-api/30 bg-malam/92 px-4 py-3 text-krem"
             >
               Seperti api abadi Kayangan Api, mari jaga legenda daerah kita tetap hidup dengan membaca dan mengulasnya.
             </motion.p>
-          ) : (
-            <motion.p
-              key="ajak"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="pt-2 font-bold"
-            >
-              Ketuk api Kayangan Api
-            </motion.p>
-          )}
+          ) : null}
         </AnimatePresence>
       </div>
     </div>
