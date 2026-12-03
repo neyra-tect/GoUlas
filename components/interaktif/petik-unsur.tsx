@@ -1,0 +1,79 @@
+"use client";
+
+import { useState } from "react";
+import { Skor, UmpanBalik } from "./umpan-balik";
+import { cn } from "@/lib/cn";
+
+type Unsur = "Tokoh" | "Latar" | "Tema" | "Alur";
+const pilihanUnsur: Unsur[] = ["Tokoh", "Latar", "Tema", "Alur"];
+
+const kutipan: { teks: string; jawab: Unsur; alasan: string }[] = [
+  {
+    teks: "Rajanya, Prabu Anglingdarma, dikenal bijaksana, sakti, dan gemar bertapa.",
+    jawab: "Tokoh",
+    alasan: "Penulis menjelaskan watak Anglingdarma secara langsung. Itu penokohan.",
+  },
+  {
+    teks: "Pada zaman dahulu, di sebelah utara Pegunungan Kendeng, berdiri sebuah kerajaan bernama Malowopati.",
+    jawab: "Latar",
+    alasan: "“Pada zaman dahulu” menunjukkan waktu, “Pegunungan Kendeng” dan “Malowopati” menunjukkan tempat.",
+  },
+  {
+    teks: "Batikmadrim mengakui kekalahannya dengan jujur dan berjanji mengabdi.",
+    jawab: "Tokoh",
+    alasan: "Watak jujur dan setia Batikmadrim terlihat dari perbuatannya.",
+  },
+  {
+    teks: "Sang Resi merestui, dan pesta pernikahan pun berlangsung meriah.",
+    jawab: "Latar",
+    alasan: "Kata “meriah” menggambarkan suasana, salah satu jenis latar.",
+  },
+  {
+    teks: "Karena kesetiaan itu, Anglingdarma menyebutnya “Ibu Negara” atau Bojonegara.",
+    jawab: "Tema",
+    alasan: "Seluruh cerita mengarah pada kesetiaan dan pengorbanan. Itulah gagasan pokoknya.",
+  },
+  {
+    teks: "Anglingdarma berulang kali menasihatinya, tetapi pendiriannya tidak berubah.",
+    jawab: "Alur",
+    alasan: "Ini puncak masalah dalam cerita, yaitu tahap klimaks.",
+  },
+];
+
+export function PetikUnsur() {
+  const [jawab, setJawab] = useState<(Unsur | null)[]>(() => kutipan.map(() => null));
+  const benar = jawab.filter((j, i) => j === kutipan[i].jawab).length;
+
+  return (
+    <div className="space-y-4">
+      <p>Baca setiap petikan legenda, lalu pilih unsur yang paling tampak di dalamnya.</p>
+      <ol className="space-y-3">
+        {kutipan.map((k, i) => {
+          const j = jawab[i];
+          return (
+            <li key={k.teks} className="space-y-3 rounded-2xl border-2 border-kayu bg-white p-4">
+              <blockquote className="border-l-4 border-jati pl-3 italic">“{k.teks}”</blockquote>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label={`Unsur petikan ${i + 1}`}>
+                {pilihanUnsur.map((u) => (
+                  <button
+                    key={u}
+                    type="button"
+                    aria-pressed={j === u}
+                    onClick={() => setJawab((s) => s.map((v, x) => (x === i ? u : v)))}
+                    className={cn("stiker min-h-11 rounded-xl px-3 font-bold", j === u ? "bg-jati text-white" : "bg-pasir")}
+                  >
+                    {u}
+                  </button>
+                ))}
+              </div>
+              {j ? <UmpanBalik benar={j === k.jawab}>{j === k.jawab ? k.alasan : `Coba lagi. Petunjuk: ${k.alasan}`}</UmpanBalik> : null}
+            </li>
+          );
+        })}
+      </ol>
+      {jawab.some(Boolean) ? (
+        <Skor benar={benar} total={kutipan.length} onUlang={() => setJawab(kutipan.map(() => null))} />
+      ) : null}
+    </div>
+  );
+}

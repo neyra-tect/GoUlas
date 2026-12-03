@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pasir: #faf5ec;
+  --color-pasir-tua: #f1e8d6;
+  --color-kayu: #2c221e;
+  --color-jati: #1f5a3a;
+  --color-jati-muda: #dcebdf;
+  --color-sungai: #1a5fa0;
+  --color-sungai-muda: #dbe8f5;
+  --color-api: #f2852f;
+  --color-api-muda: #fde6d2;
+  --color-lampu: #ffd84d;
+  --color-bata: #b3261e;
+  --color-bata-muda: #f7dcd9;
+  --color-redup: #5e4f45;
+  --color-aksen: #a8470f;
+  --color-ungu: #6b3fa0;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-stiker: 4px 4px 0 0 #2c221e;
+  --shadow-stiker-sm: 2px 2px 0 0 #2c221e;
+  --shadow-stiker-lg: 6px 6px 0 0 #2c221e;
+
+  --animate-kobar: kobar 1.6s ease-in-out infinite;
+  --animate-bara: bara 2.4s ease-out infinite;
+  --animate-alir: alir 6s linear infinite;
+
+  @keyframes kobar {
+    0%,
+    100% {
+      transform: scale(1, 1) rotate(0deg);
+    }
+    30% {
+      transform: scale(0.96, 1.08) rotate(-2deg);
+    }
+    60% {
+      transform: scale(1.04, 0.95) rotate(2deg);
+    }
+  }
+
+  @keyframes bara {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-36px) scale(0.4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes alir {
+    to {
+      stroke-dashoffset: -48;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--color-pasir);
+    color: var(--color-kayu);
+    font-size: 1rem;
+    line-height: 1.75;
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    line-height: 1.2;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sungai);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-lampu);
+    color: var(--color-kayu);
+  }
+}
+
+@layer components {
+  /* Tombol stiker: bayangan kaku, terangkat saat disentuh, turun saat ditekan. */
+  .stiker {
+    border: 2px solid var(--color-kayu);
+    box-shadow: var(--shadow-stiker);
+    transition: transform 150ms ease-out;
+  }
+  @media (hover: hover) {
+    .stiker:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-stiker-lg);
+    }
+  }
+  .stiker:active {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-stiker-sm);
+  }
+
+  .panel-baca {
+    background: #fff;
+    border: 2px solid var(--color-kayu);
+    border-radius: 1rem;
+  }
+
+  .doodle {
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .anim-api {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: var(--animate-kobar);
+  }
+  .anim-bara {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: var(--animate-bara);
+  }
+  .anim-alir {
+    stroke-dasharray: 10 14;
+    animation: var(--animate-alir);
+  }
+}
+
+/* Tombol Jeda Animasi dan permintaan sistem menghentikan semua gerak CSS. */
+html[data-gerak="mati"] .anim-api,
+html[data-gerak="mati"] .anim-bara,
+html[data-gerak="mati"] .anim-alir {
+  animation: none;
+}
+html[data-gerak="mati"] .anim-bara {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-api,
+  .anim-bara,
+  .anim-alir {
+    animation: none;
+  }
+  .anim-bara {
+    opacity: 0;
+  }
+  .stiker {
+    transition: none;
+  }
+}
