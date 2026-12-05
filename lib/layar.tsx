@@ -1,4 +1,5 @@
-import { Fragment, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import { Fragment, cloneElement, createElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import { Daftar } from "@/components/ui";
 
 /*
  * Bahan untuk <Panggung>: isi halaman dipecah menjadi bab, dan tiap bab menjadi blok-blok kecil.
@@ -8,10 +9,12 @@ import { Fragment, cloneElement, isValidElement, type ReactElement, type ReactNo
 
 export type Blok = {
   isi: ReactNode;
-  /* Subjudul tidak boleh tertinggal sendirian di bawah layar; ia ikut pindah bersama blok sesudahnya. */
+  /* Subjudul (h3) dan kepala bacaan (header) tidak boleh tertinggal sendirian di bawah layar; keduanya ikut pindah bersama blok sesudahnya. */
   ikat: boolean;
   /* Butir kisi menempati satu kolom; blok lain selebar penuh. */
   kisi: boolean;
+  /* Lanjutan dari blok sebelumnya (butir daftar), jadi jaraknya dirapatkan seperti satu daftar. */
+  rapat: boolean;
 };
 
 export type Bab = {
@@ -43,10 +46,23 @@ function ratakan(node: ReactNode, kisi: boolean, hasil: Blok[]) {
     const el = node as ReactElement<{ children?: ReactNode }>;
     if (el.type === Fragment) return ratakan(el.props.children, kisi, hasil);
     if (el.type === Kisi) return ratakan(el.props.children, true, hasil);
-    hasil.push({ isi: cloneElement(el, { key: `b${hasil.length}` }), ikat: el.type === "h3", kisi });
+    /* Daftar panjang dipecah per butir, supaya bisa berlanjut ke layar berikutnya di HP. */
+    if (el.type === Daftar) {
+      const d = el as unknown as ReactElement<{ butir: ReactNode[]; bernomor?: boolean }>;
+      d.props.butir.forEach((butir, i) => {
+        hasil.push({
+          isi: createElement(Daftar, { key: `b${hasil.length}`, butir: [butir], bernomor: d.props.bernomor, mulai: i }),
+          ikat: false,
+          kisi,
+          rapat: i > 0,
+        });
+      });
+      return;
+    }
+    hasil.push({ isi: cloneElement(el, { key: `b${hasil.length}` }), ikat: el.type === "h3" || el.type === "header", kisi, rapat: false });
     return;
   }
-  hasil.push({ isi: node, ikat: false, kisi });
+  hasil.push({ isi: node, ikat: false, kisi, rapat: false });
 }
 
 export function bab(

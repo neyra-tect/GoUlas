@@ -79,14 +79,7 @@ export default function SubbabA() {
       }
       judulContoh="Ayo Membaca Legenda"
       contohKertas
-      contoh={
-        <>
-          <p className="italic text-tinta/75">
-            Bacalah legenda berikut dengan saksama. Cermati juga pelajaran apa yang dapat diambil.
-          </p>
-          {blokLegenda()}
-        </>
-      }
+      contoh={blokLegenda("Bacalah legenda berikut dengan saksama. Cermati juga pelajaran apa yang dapat diambil.")}
       judulCoba="Ayo Mencoba: Pilah Kartu"
       coba={<PilahKartu />}
       rangkuman={[

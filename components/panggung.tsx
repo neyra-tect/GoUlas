@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { animate, motion } from "motion/react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Bab, Tujuan } from "@/lib/layar";
 import { useDunia } from "@/lib/dunia";
 import { useGoUlas, useSudahTerbaca } from "@/lib/store";
@@ -20,12 +20,6 @@ import { cn } from "@/lib/cn";
 
 type Halaman = { bab: number; blok: number[]; ke: number; dari: number };
 
-/* Tinggi ruang isi satu layar, dipakai Google Form agar pas di dalam layar. */
-const TinggiLayar = createContext<number | null>(null);
-export function useTinggiLayar() {
-  return useContext(TinggiLayar);
-}
-
 function susunHalaman(atasBawah: { atas: number; bawah: number }[], ikat: boolean[], tersedia: number) {
   const hasil: number[][] = [];
   let i = 0;
@@ -36,6 +30,16 @@ function susunHalaman(atasBawah: { atas: number; bawah: number }[], ikat: boolea
     while (j < atasBawah.length && atasBawah[j].bawah - t0 <= tersedia + 1) j++;
     if (j === awal) {
       j = awal + 1;
+    } else if (
+      j < atasBawah.length &&
+      atasBawah[j].bawah - atasBawah[j].atas > tersedia &&
+      atasBawah[j - 1].bawah - t0 < tersedia * 0.5
+    ) {
+      /*
+       * Blok berikutnya lebih tinggi dari satu layar (misalnya Google Form) dan layar ini baru terisi kurang dari separuh:
+       * gabungkan saja, supaya kalimat pengantarnya tetap satu layar dengan blok itu. Panel lalu digulir.
+       */
+      j++;
     } else if (j < atasBawah.length) {
       /* Jangan memotong satu baris kisi: mundur ke awal baris blok yang tidak muat. */
       let r = j;
@@ -44,6 +48,11 @@ function susunHalaman(atasBawah: { atas: number; bawah: number }[], ikat: boolea
       /* Subjudul ikut ke layar berikutnya bersama isinya. */
       if (j - 1 > awal && ikat[j - 1]) j--;
     }
+    /*
+     * Subjudul tidak boleh sendirian di satu layar. Jika blok sesudahnya terlalu tinggi,
+     * keduanya tetap satu layar dan sisanya dibaca dengan menggulir di dalam panel.
+     */
+    while (j < atasBawah.length && ikat.slice(awal, j).every(Boolean)) j++;
     hasil.push(Array.from({ length: j - awal }, (_, k) => awal + k));
     i = j;
   }
@@ -86,7 +95,6 @@ export function Panggung({
   const [posisi, setPosisi] = useState(0);
   const [versiUkur, setVersiUkur] = useState(0);
   const [hasil, setHasil] = useState<{ versi: number; halaman: Halaman[] } | null>(null);
-  const [tinggiForm, setTinggiForm] = useState<number | null>(null);
   const arah = useRef(1);
   const sasaran = useRef<{ bab: number; blok: number | null } | null>(null);
   const sudahMulai = useRef(false);
@@ -99,6 +107,13 @@ export function Panggung({
   const halaman = useMemo(() => hasil?.halaman ?? [], [hasil]);
   const kini = posisi > 0 ? (halaman[posisi - 1] ?? null) : null;
   const total = halaman.length;
+  /* Apakah isi layar ini lebih tinggi dari panel, dan apakah siswa sudah sampai di bawah. */
+  const [luber, setLuber] = useState(false);
+  const periksaLuber = useCallback(() => {
+    const el = badan.current;
+    if (!el) return;
+    setLuber(el.scrollHeight - el.clientHeight > 4 && el.scrollTop + el.clientHeight < el.scrollHeight - 8);
+  }, []);
   const kiniRef = useRef(kini);
   useEffect(() => {
     kiniRef.current = kini;
@@ -112,7 +127,6 @@ export function Panggung({
     const gaya = getComputedStyle(el);
     const ruang = el.clientHeight - parseFloat(gaya.paddingTop) - parseFloat(gaya.paddingBottom);
     const susunan: Halaman[] = [];
-    let ruangTerbesar = 0;
 
     bab.forEach((b, bi) => {
       const bagian = el.querySelector<HTMLElement>(`[data-bab="${bi}"]`);
@@ -121,7 +135,6 @@ export function Panggung({
       const kotakBagian = bagian.getBoundingClientRect();
       const kotakIsi = isi.getBoundingClientRect();
       const tersedia = ruang - (kotakIsi.top - kotakBagian.top) - (kotakBagian.bottom - kotakIsi.bottom);
-      if (!b.kertas) ruangTerbesar = Math.max(ruangTerbesar, tersedia);
       const ukuran = Array.from(isi.children).map((c) => {
         const r = c.getBoundingClientRect();
         return { atas: r.top - kotakIsi.top, bawah: r.bottom - kotakIsi.top };
@@ -153,12 +166,7 @@ export function Panggung({
       setPosisi((p) => Math.min(p, susunan.length));
     }
 
-    const tf = Math.max(240, Math.round(ruangTerbesar - 210));
-    if (tf !== tinggiForm) {
-      setTinggiForm(tf);
-      setVersiUkur((v) => v + 1);
-    }
-  }, [mengukur, versiUkur, bab, tinggiForm]);
+  }, [mengukur, versiUkur, bab]);
 
   /* Ukur ulang saat ukuran layar berubah, juga setelah huruf selesai dimuat. */
   useEffect(() => {
@@ -178,8 +186,14 @@ export function Panggung({
     });
     pengamat.observe(el);
     document.fonts?.ready.then(minta);
-    return () => pengamat.disconnect();
-  }, []);
+    /* Isi yang membesar (misalnya latihan yang dibuka) juga memperbarui petunjuk gulir. */
+    const pengamatIsi = new ResizeObserver(() => periksaLuber());
+    el.querySelectorAll("[data-bab]").forEach((s) => pengamatIsi.observe(s));
+    return () => {
+      pengamat.disconnect();
+      pengamatIsi.disconnect();
+    };
+  }, [periksaLuber]);
 
   const pergi = useCallback(
     (ke: number) => {
@@ -209,12 +223,13 @@ export function Panggung({
     const el = badan.current;
     if (el) {
       el.scrollTop = 0;
+      periksaLuber();
       const tenang = (terbaca && jeda) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!tenang && posisi > 0) {
         animate(el, { opacity: [0, 1], x: [arah.current * 20, 0] }, { duration: 0.28, ease: "easeOut" });
       }
     }
-  }, [posisi, kini, bab, terbaca, jeda]);
+  }, [posisi, kini, bab, terbaca, jeda, periksaLuber]);
 
   useEffect(() => {
     aturGulir(posisi === 0 ? 0 : Math.min(1.5, 0.9 + 0.6 * ((posisi - 1) / Math.max(1, total - 1))));
@@ -350,37 +365,46 @@ export function Panggung({
               posisi === 0 ? "invisible opacity-0" : "visible opacity-100",
             )}
           >
-            <TinggiLayar.Provider value={tinggiForm}>
               <div
                 ref={badan}
-                className="h-full overflow-y-auto overscroll-contain px-5 py-6 [scrollbar-gutter:stable] sm:px-10 sm:py-8 [&_p]:max-w-[70ch]"
+                onScroll={periksaLuber}
+                className="h-full overflow-y-auto overscroll-contain px-4 py-5 [scrollbar-gutter:stable] sm:px-10 sm:py-8 [&_p]:max-w-[70ch]"
               >
                 {bab.map((b, bi) => (
                   <section key={b.id} data-bab={bi} aria-labelledby={`judul-${b.id}`} hidden={!mengukur && kini?.bab !== bi}>
                     <h2
                       id={`judul-${b.id}`}
-                      className="flex items-center gap-3 font-serif text-[clamp(1.5rem,3vw,2.1rem)] font-medium leading-tight tracking-tight"
+                      className="flex items-center gap-3 font-serif text-[clamp(1.35rem,3vw,2.1rem)] font-medium leading-tight tracking-tight"
                     >
                       {b.ikon ? (
-                        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-2xl border border-emas/30 bg-emas/10 text-emas">
+                        <span className="inline-flex size-9 shrink-0 sm:size-10 items-center justify-center rounded-2xl border border-emas/30 bg-emas/10 text-emas">
                           {b.ikon}
                         </span>
                       ) : null}
                       {b.judul}
                     </h2>
-                    <div className={cn("mt-5", b.kertas && "kertas px-6 pb-8 pt-4 sm:px-12")}>
+                    <div className={cn("mt-4 sm:mt-5", b.kertas && "kertas px-4 pb-5 pt-3 sm:px-12 sm:pb-8 sm:pt-4")}>
                       {b.kertas ? (
                         <Selendang isi={kini && kini.bab === bi ? kini.ke / kini.dari : 0} />
                       ) : null}
                       <div
                         data-isi
-                        className={cn("grid grid-cols-1 gap-x-4 gap-y-5", b.kolom ?? "sm:grid-cols-2", b.kertas && "mt-6")}
+                        className={cn(
+                          "grid grid-cols-1 gap-x-4 gap-y-4 sm:gap-y-5",
+                          b.kolom ?? "sm:grid-cols-2",
+                          b.kertas && "mt-4 sm:mt-6",
+                        )}
                       >
                         {b.blok.map((k, ki) => (
                           <div
                             key={ki}
                             hidden={!mengukur && !(kini?.bab === bi && kini.blok.includes(ki))}
-                            className={cn("min-w-0", !k.kisi && "col-span-full")}
+                            className={cn(
+                              "min-w-0",
+                              !k.kisi && "col-span-full",
+                              /* Butir daftar lanjutan dirapatkan ke butir sebelumnya bila keduanya di layar yang sama. */
+                              k.rapat && (mengukur || kini?.blok.includes(ki - 1)) && "-mt-1 sm:-mt-2",
+                            )}
                           >
                             {k.isi}
                           </div>
@@ -390,7 +414,27 @@ export function Panggung({
                   </section>
                 ))}
               </div>
-            </TinggiLayar.Provider>
+            {/* Petunjuk gulir: muncul hanya bila isi layar ini lebih tinggi dari panel. */}
+            <div
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute inset-x-0 bottom-0 h-20 rounded-b-[2rem] bg-gradient-to-t from-malam via-malam/70 to-transparent transition-opacity duration-300",
+                luber && posisi > 0 ? "opacity-100" : "opacity-0",
+              )}
+            />
+            <button
+              type="button"
+              tabIndex={luber && posisi > 0 ? 0 : -1}
+              aria-hidden={!(luber && posisi > 0)}
+              onClick={() => badan.current?.scrollBy({ top: badan.current.clientHeight * 0.7, behavior: "smooth" })}
+              className={cn(
+                "absolute bottom-3 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-1.5 rounded-full border border-kabut/15 bg-malam/90 px-4 text-sm font-semibold text-krem transition-opacity duration-300",
+                luber && posisi > 0 ? "opacity-100" : "pointer-events-none opacity-0",
+              )}
+            >
+              <ChevronDown className="size-4" aria-hidden="true" />
+              Geser ke bawah
+            </button>
           </div>
         </div>
 

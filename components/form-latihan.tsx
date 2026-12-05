@@ -2,7 +2,6 @@
 
 import { ExternalLink, LoaderCircle, WifiOff } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useTinggiLayar } from "./panggung";
 
 type Status = "menunggu" | "memuat" | "siap" | "lambat";
 
@@ -10,10 +9,11 @@ type Status = "menunggu" | "memuat" | "siap" | "lambat";
  * Google Form tertanam, plus tautan cadangan untuk jaringan yang memblokir sematan.
  * Iframe lintas domain tidak melaporkan kegagalan, jadi Form yang belum tampil 15 detik setelah terlihat dianggap bermasalah.
  */
-export function FormLatihan({ url, judul, tinggi: tinggiAsli = 900 }: { url: string; judul: string; tinggi?: number }) {
-  /* Di dalam <Panggung>, Form dibuat setinggi layar dan soal digulir di dalam kotak Form itu sendiri. */
-  const ruang = useTinggiLayar();
-  const tinggi = ruang ? Math.min(tinggiAsli, ruang) : tinggiAsli;
+/*
+ * Form tampil setinggi aslinya supaya soal tidak terjepit. Di dalam <Panggung>, Form mendapat layar sendiri
+ * dan siswa menggulir panel untuk membaca soal berikutnya.
+ */
+export function FormLatihan({ url, judul, tinggi = 900 }: { url: string; judul: string; tinggi?: number }) {
   const [status, setStatus] = useState<Status>("menunggu");
   const wadah = useRef<HTMLDivElement>(null);
   const tautan = `${url}?usp=sf_link`;

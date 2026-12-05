@@ -32,18 +32,39 @@ export function PetaHero() {
   const siap = useDunia((s) => s.siap);
   const sorot = useDunia((s) => s.sorot);
   const label = useRef<(HTMLAnchorElement | null)[]>([]);
+  const papan = useRef<HTMLDivElement>(null);
 
+  /*
+   * Label mengikuti lentera setiap frame. Label yang akan menimpa papan judul, header, bilah bawah,
+   * atau label lain disembunyikan, supaya tidak ada yang bertumpuk di layar kecil.
+   */
   useEffect(() => {
     if (!siap) return;
     let raf = 0;
     const jalan = () => {
       raf = requestAnimationFrame(jalan);
+      const halangan: DOMRect[] = [];
+      const kotakPapan = papan.current?.getBoundingClientRect();
+      if (kotakPapan) halangan.push(kotakPapan);
+      document
+        .querySelectorAll("header .kaca-pekat, nav[aria-label='Layar halaman ini']")
+        .forEach((el) => halangan.push(el.getBoundingClientRect()));
+      const terpasang: { k: number; a: number; ka: number; b: number }[] = [];
       daftarSubbab.forEach((_, i) => {
         const p = proyeksiLentera(i);
         const el = label.current[i];
         if (!el || !p) return;
         el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -100%)`;
-        el.style.opacity = p.tampak ? "1" : "0";
+        const lebar = el.offsetWidth;
+        const tinggi = el.offsetHeight;
+        const kotak = { k: p.x - lebar / 2 - 6, ka: p.x + lebar / 2 + 6, a: p.y - tinggi - 6, b: p.y + 6 };
+        const tabrak =
+          halangan.some((r) => kotak.k < r.right && kotak.ka > r.left && kotak.a < r.bottom && kotak.b > r.top) ||
+          terpasang.some((r) => kotak.k < r.ka && kotak.ka > r.k && kotak.a < r.b && kotak.b > r.a);
+        const tampil = p.tampak && !tabrak;
+        if (tampil) terpasang.push(kotak);
+        el.style.opacity = tampil ? "1" : "0";
+        el.style.pointerEvents = tampil ? "auto" : "none";
       });
     };
     jalan();
@@ -67,14 +88,15 @@ export function PetaHero() {
                   tabIndex={-1}
                   aria-hidden="true"
                   className={cn(
-                    "pointer-events-auto absolute left-0 top-0 flex items-center gap-2 whitespace-nowrap rounded-full border bg-malam/92 py-1.5 pl-1.5 pr-4 text-sm font-semibold opacity-0 transition-[opacity,box-shadow,border-color] duration-300 will-change-transform",
+                    "pointer-events-auto absolute left-0 top-0 flex items-center gap-2 whitespace-nowrap rounded-full border bg-malam/92 p-1.5 text-sm font-semibold sm:pr-4 opacity-0 transition-[opacity,box-shadow,border-color] duration-300 will-change-transform",
                     sorot === s.id ? cn("border-kabut/40", w.cahaya) : "border-kabut/15",
                   )}
                 >
                   <span className={cn("flex size-7 items-center justify-center rounded-full font-serif text-base", w.isi)}>
                     {s.huruf}
                   </span>
-                  {s.judulPendek}
+                  {/* Di HP hanya huruf lenteranya, supaya label tidak saling menimpa. */}
+                  <span className="hidden sm:inline">{s.judulPendek}</span>
                   {selesai[i] ? <Check className="size-4 text-jati" aria-hidden="true" /> : null}
                 </Link>
               );
@@ -82,20 +104,20 @@ export function PetaHero() {
           : null}
       </div>
 
-      <div data-teks className="papan-hero max-w-xl">
+      <div ref={papan} data-teks className="papan-hero max-w-xl">
         <p className="label-kecil flex items-center gap-3 text-sungai">
           <span className="h-px w-10 bg-sungai" />
           Materi
         </p>
-        <h1 className="mt-4 font-serif text-[clamp(2.4rem,min(7vw,9svh),4.75rem)] font-medium leading-[1.05] tracking-tight">
+        <h1 className="mt-4 font-serif text-[clamp(2rem,min(7vw,9svh),4.75rem)] font-medium leading-[1.05] tracking-tight">
           Peta Bengawan <span className="teks-api italic">Solo</span>
         </h1>
         <p className="mt-4 text-lg text-krem sm:text-xl">
           Susuri sungai dari hulu ke hilir. Setiap lentera adalah satu subbab.{" "}
           {siap ? "Sentuh lentera untuk membukanya." : "Tekan Mulai untuk melihat daftar perhentian."}
         </p>
-        <div className="mt-6 flex items-center gap-4">
-          <div className="h-2 w-40 overflow-hidden rounded-full bg-kabut/10" aria-hidden="true">
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="h-2 w-28 overflow-hidden rounded-full bg-kabut/10 sm:w-40" aria-hidden="true">
             <motion.div
               className="h-full rounded-full bg-gradient-to-r from-emas to-api"
               initial={false}

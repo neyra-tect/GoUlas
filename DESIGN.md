@@ -53,7 +53,7 @@ Palet di atas adalah tema **malam** (bawaan). Ada dua tema lain, dipilih pemilik
 ## Halaman tanpa gulir
 
 - **Halaman tidak digulir.** Setiap halaman pas satu layar (`h-dvh`). Isi dibagi ke beberapa layar oleh `<Panggung>` (`components/panggung.tsx`): layar pertama adalah pembuka di atas dunia 3D, lalu setiap bab tampil di panel.
-- **Isi panjang dipecah otomatis.** Blok di setiap bab diukur di perangkat siswa dan disusun ke layar sebanyak yang muat. Subjudul ikut ke layar berikutnya bersama isinya, dan baris kisi tidak dipotong. Blok yang lebih tinggi dari satu layar (latihan interaktif, tabel panjang di HP) mendapat layar sendiri dan bisa digulir di dalam panel.
+- **Isi panjang dipecah otomatis.** Blok di setiap bab diukur di perangkat siswa dan disusun ke layar sebanyak yang muat. Subjudul ikut ke layar berikutnya bersama isinya, dan baris kisi tidak dipotong. Daftar dipecah per butir dan nomornya berlanjut. Subjudul dan kepala legenda tidak pernah sendirian di satu layar. Blok yang lebih tinggi dari satu layar (Google Form setinggi aslinya, latihan interaktif, tabel panjang, paragraf legenda di HP) digulir di dalam panel; kalimat pengantar pendek tetap satu layar dengannya, dengan petunjuk "Geser ke bawah" dan bayangan di tepi bawah selama masih ada isi di bawahnya.
 - **Pindah layar:** tombol Sebelumnya/Berikutnya, daftar bab di bilah bawah (pilihan bab di HP), tombol panah atau Page Up/Down, roda mouse, dan usap ke kiri atau kanan. Di layar pertama dan terakhir, tombol berpindah ke halaman sebelum atau sesudahnya.
 - **Kamera dunia 3D** naik ke langit saat siswa masuk ke isi, menggantikan efek gulir sebelumnya.
 - **Footer dihapus dari tata letak.** Sumber legenda sudah tercantum di Profil.

@@ -37,7 +37,7 @@ export function PageHero({
         )}
         {label}
       </p>
-      <h1 className="mt-4 font-serif text-[clamp(2.4rem,min(7vw,9svh),4.75rem)] font-medium leading-[1.05] tracking-tight">
+      <h1 className="mt-4 font-serif text-[clamp(2rem,min(7vw,9svh),4.75rem)] font-medium leading-[1.05] tracking-tight">
         {judul}
       </h1>
       {children ? <div className="mt-4 text-lg text-krem sm:text-xl">{children}</div> : null}
@@ -100,15 +100,24 @@ export function Kotak({
   );
 }
 
-export function Daftar({ butir, bernomor = false }: { butir: React.ReactNode[]; bernomor?: boolean }) {
+/* `mulai` dipakai saat <Panggung> memecah daftar per butir ke beberapa layar, supaya nomornya tetap berlanjut. */
+export function Daftar({
+  butir,
+  bernomor = false,
+  mulai = 0,
+}: {
+  butir: React.ReactNode[];
+  bernomor?: boolean;
+  mulai?: number;
+}) {
   const Tag = bernomor ? "ol" : "ul";
   return (
-    <Tag className="max-w-[70ch] space-y-3">
+    <Tag className="max-w-[70ch] space-y-3" start={bernomor && mulai > 0 ? mulai + 1 : undefined}>
       {butir.map((b, i) => (
         <li key={i} className="flex gap-3">
           {bernomor ? (
             <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-kabut/8 text-sm font-bold text-emas">
-              {i + 1}
+              {mulai + i + 1}
             </span>
           ) : (
             <span
