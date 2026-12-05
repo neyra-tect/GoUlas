@@ -82,7 +82,7 @@ export function TujuanTab() {
             }}
             className={cn(
               "relative isolate flex size-16 items-center justify-center rounded-full border transition-colors",
-              pilih === i ? "border-transparent text-malam" : "border-white/15 text-redup hover:border-white/35 hover:text-krem",
+              pilih === i ? "border-transparent text-malam" : "border-kabut/15 text-redup hover:border-kabut/35 hover:text-krem",
             )}
           >
             {pilih === i ? (

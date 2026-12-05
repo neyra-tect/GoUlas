@@ -21,7 +21,7 @@ export function ChecklistApi() {
       <div
         className={cn(
           "relative overflow-hidden rounded-3xl border px-4 pb-4 pt-6 transition-colors duration-700",
-          penuh ? "border-api/50 bg-api/10" : "border-white/12 bg-black/25",
+          penuh ? "border-api/50 bg-api/10" : "border-kabut/12 bg-kabut/4",
         )}
       >
         <div
@@ -66,7 +66,7 @@ export function ChecklistApi() {
             <label
               className={cn(
                 "flex min-h-13 cursor-pointer items-center gap-3 rounded-2xl border px-4 py-2.5 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-emas",
-                isi[i] ? "border-api/40 bg-api/10" : "border-white/12 bg-white/4 hover:border-white/25",
+                isi[i] ? "border-api/40 bg-api/10" : "border-kabut/12 bg-kabut/4 hover:border-kabut/25",
               )}
             >
               <input type="checkbox" className="peer sr-only" checked={isi[i]} onChange={() => centang(i)} />
@@ -74,7 +74,7 @@ export function ChecklistApi() {
                 aria-hidden="true"
                 className={cn(
                   "flex size-7 shrink-0 items-center justify-center rounded-lg border transition-colors",
-                  isi[i] ? "border-api bg-api text-malam" : "border-white/25",
+                  isi[i] ? "border-api bg-api text-malam" : "border-kabut/25",
                 )}
               >
                 {isi[i] ? <Check className="size-5" /> : null}

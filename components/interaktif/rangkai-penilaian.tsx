@@ -63,7 +63,7 @@ export function RangkaiPenilaian() {
             }}
             className={cn(
               "min-h-11 rounded-full border px-4 text-sm font-bold transition-all",
-              r === i ? "border-api bg-api text-malam" : "border-white/15 bg-white/4 hover:border-white/30",
+              r === i ? "border-api bg-api text-malam" : "border-kabut/15 bg-kabut/4 hover:border-kabut/30",
             )}
           >
             Ronde {i + 1}: {x.unsur}
@@ -81,7 +81,7 @@ export function RangkaiPenilaian() {
                 <li key={peran} className="flex min-h-14 flex-col gap-1 sm:flex-row sm:items-stretch sm:gap-2">
                   <span className="flex shrink-0 items-center text-sm font-bold text-api sm:w-24">{i + 1}. {peran}</span>
                   {k === undefined ? (
-                    <span className="flex flex-1 items-center rounded-xl border border-dashed border-white/20 px-3 text-sm text-redup">
+                    <span className="flex flex-1 items-center rounded-xl border border-dashed border-kabut/20 px-3 text-sm text-redup">
                       Kosong
                     </span>
                   ) : (
@@ -106,7 +106,7 @@ export function RangkaiPenilaian() {
                   layoutId={`keping-${k}`}
                   type="button"
                   onClick={() => pasang(k)}
-                  className="flex min-h-12 w-full items-center gap-3 rounded-xl bg-gradient-to-r from-[#ff9a4d] to-[#f0582b] px-4 py-2 text-left font-semibold text-malam shadow-[0_10px_30px_-12px_rgb(255_122_47/0.9)] transition-transform hover:-translate-y-0.5"
+                  className="flex min-h-12 w-full items-center gap-3 rounded-xl bg-gradient-to-r from-[#ff9a4d] to-[#f0582b] px-4 py-2 text-left font-semibold text-[#1d0d03] shadow-[0_10px_30px_-12px_rgb(255_122_47/0.9)] transition-transform hover:-translate-y-0.5"
                 >
                   <span aria-hidden="true" className="inline-block size-3 shrink-0 rounded-full bg-emas shadow-[0_0_10px_2px_rgb(255_207_112/0.9)]" />
                   {kp.teks}

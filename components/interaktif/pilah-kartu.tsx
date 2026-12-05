@@ -65,7 +65,7 @@ export function PilahKartu() {
                             ? j === "Fiksi"
                               ? "border-sungai bg-sungai text-malam shadow-[0_0_24px_-6px_rgb(108_184_255/0.8)]"
                               : "border-emas bg-emas text-malam shadow-[0_0_24px_-6px_rgb(255_207_112/0.8)]"
-                            : "border-white/15 bg-white/4 hover:border-white/30",
+                            : "border-kabut/15 bg-kabut/4 hover:border-kabut/30",
                         )}
                       >
                         {j}

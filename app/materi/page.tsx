@@ -1,24 +1,33 @@
 import type { Metadata } from "next";
-import { DaftarPerhentian, PetaHero } from "@/components/peta-materi";
-import { Reveal } from "@/components/reveal";
+import { Panggung } from "@/components/panggung";
+import { KartuPerhentian, PetaHero } from "@/components/peta-materi";
+import { Kisi, bab } from "@/lib/layar";
+import { daftarSubbab } from "@/lib/subbab";
 
 export const metadata: Metadata = { title: "Peta Materi" };
 
 export default function Materi() {
   return (
-    <>
-      <PetaHero />
-      <section aria-labelledby="judul-perhentian" className="mx-auto max-w-6xl px-3 sm:px-5">
-        <Reveal>
-          <h2 id="judul-perhentian" className="px-2 font-serif text-[clamp(1.8rem,4vw,2.6rem)] font-medium">
-            Lima perhentian
-          </h2>
-          <p className="mt-2 px-2 text-redup">Singgahi berurutan dari A sampai E, lalu tulis resensimu di Ruang Menulis.</p>
-        </Reveal>
-        <div className="mt-6">
-          <DaftarPerhentian />
-        </div>
-      </section>
-    </>
+    <Panggung
+      pembuka={<PetaHero />}
+      bab={[
+        bab(
+          "perhentian",
+          "Lima perhentian",
+          "Lima perhentian",
+          <>
+            <p className="text-redup">Singgahi berurutan dari A sampai E, lalu tulis resensimu di Ruang Menulis.</p>
+            <Kisi>
+              {daftarSubbab.map((s) => (
+                <KartuPerhentian key={s.id} id={s.id} />
+              ))}
+            </Kisi>
+          </>,
+          { kolom: "sm:grid-cols-2 lg:grid-cols-5" },
+        ),
+      ]}
+      sebelum={{ href: "/tujuan", label: "Tujuan" }}
+      sesudah={{ href: "/materi/a", label: "Subbab A" }}
+    />
   );
 }

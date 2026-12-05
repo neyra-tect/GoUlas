@@ -60,7 +60,7 @@ export function TandaiSelesai({ subbab, sesudah }: { subbab: Subbab; sesudah: Su
   }
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-gradient-to-br from-white/8 to-white/2 p-6 sm:p-8">
+    <div className="relative overflow-hidden rounded-3xl border border-kabut/12 bg-gradient-to-br from-kabut/8 to-kabut/2 p-6 sm:p-8">
       <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
         <div className="relative self-center">
           <LenteraKecil nyala={sudah} warna={warna} />

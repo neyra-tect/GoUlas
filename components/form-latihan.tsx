@@ -2,14 +2,18 @@
 
 import { ExternalLink, LoaderCircle, WifiOff } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useTinggiLayar } from "./panggung";
 
 type Status = "menunggu" | "memuat" | "siap" | "lambat";
 
 /*
- * Google Form tertanam dengan tinggi tetap, plus tautan cadangan untuk jaringan yang memblokir sematan.
+ * Google Form tertanam, plus tautan cadangan untuk jaringan yang memblokir sematan.
  * Iframe lintas domain tidak melaporkan kegagalan, jadi Form yang belum tampil 15 detik setelah terlihat dianggap bermasalah.
  */
-export function FormLatihan({ url, judul, tinggi = 900 }: { url: string; judul: string; tinggi?: number }) {
+export function FormLatihan({ url, judul, tinggi: tinggiAsli = 900 }: { url: string; judul: string; tinggi?: number }) {
+  /* Di dalam <Panggung>, Form dibuat setinggi layar dan soal digulir di dalam kotak Form itu sendiri. */
+  const ruang = useTinggiLayar();
+  const tinggi = ruang ? Math.min(tinggiAsli, ruang) : tinggiAsli;
   const [status, setStatus] = useState<Status>("menunggu");
   const wadah = useRef<HTMLDivElement>(null);
   const tautan = `${url}?usp=sf_link`;
@@ -35,7 +39,7 @@ export function FormLatihan({ url, judul, tinggi = 900 }: { url: string; judul: 
 
   return (
     <div className="space-y-3">
-      <div ref={wadah} className="rounded-3xl border border-white/12 bg-white/5 p-2">
+      <div ref={wadah} className="rounded-3xl border border-kabut/12 bg-kabut/5 p-2">
         <div className="relative overflow-hidden rounded-2xl bg-white" style={{ height: tinggi }}>
           {/* Iframe baru dipasang saat terlihat, supaya onLoad pasti tertangkap setelah React aktif. */}
           {status !== "menunggu" ? (

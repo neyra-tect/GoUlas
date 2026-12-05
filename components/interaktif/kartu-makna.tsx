@@ -71,7 +71,7 @@ function KartuBalik({ k }: { k: (typeof kartu)[number] }) {
 function Bojonegara() {
   const [belah, setBelah] = useState(false);
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-gradient-to-b from-white/6 to-transparent p-6">
+    <div className="relative overflow-hidden rounded-3xl border border-kabut/12 bg-gradient-to-b from-kabut/6 to-transparent p-6">
       <p className="label-kecil text-redup">Kata istimewa dalam legenda</p>
       <button
         type="button"

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PilahKartu } from "@/components/interaktif/pilah-kartu";
-import { LegendaBaca } from "@/components/legenda";
+import { blokLegenda } from "@/components/legenda-blok";
 import { SubbabShell } from "@/components/subbab-shell";
 import { Daftar, Kotak, Tabel } from "@/components/ui";
 
@@ -78,10 +78,13 @@ export default function SubbabA() {
         </>
       }
       judulContoh="Ayo Membaca Legenda"
+      contohKertas
       contoh={
         <>
-          <p>Bacalah legenda berikut dengan saksama. Cermati juga pelajaran apa yang dapat diambil.</p>
-          <LegendaBaca />
+          <p className="italic text-tinta/75">
+            Bacalah legenda berikut dengan saksama. Cermati juga pelajaran apa yang dapat diambil.
+          </p>
+          {blokLegenda()}
         </>
       }
       judulCoba="Ayo Mencoba: Pilah Kartu"

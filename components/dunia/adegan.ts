@@ -23,7 +23,9 @@ import { buangObjek } from "./bantu";
 import { buatLangit } from "./langit";
 import { buatLentera } from "./lentera";
 import { hitungPose, tLentera } from "./peta";
+import { buatSuasana } from "./suasana";
 import type { NamaPose, Proyeksi, Sentuhan } from "@/lib/dunia";
+import type { Tema } from "@/lib/tema";
 
 export type Keadaan = { selesai: boolean[]; apiBesar: boolean; sorot: Sentuhan };
 
@@ -32,6 +34,7 @@ export type Dunia = {
   aturGulir: (p: number) => void;
   aturPenunjuk: (x: number, y: number) => void;
   aturKeadaan: (k: Keadaan) => void;
+  aturSuasana: (tema: Tema, langsung: boolean) => void;
   sentuh: (x: number, y: number) => Sentuhan;
   proyeksiLentera: (i: number) => Proyeksi;
   ukur: (lebar: number, tinggi: number) => void;
@@ -39,7 +42,7 @@ export type Dunia = {
   buang: () => void;
 };
 
-export function buatDunia(kanvas: HTMLCanvasElement, ringan: boolean): Dunia | null {
+export function buatDunia(kanvas: HTMLCanvasElement, ringan: boolean, tema: Tema): Dunia | null {
   let renderer: WebGLRenderer;
   try {
     renderer = new WebGLRenderer({ canvas: kanvas, antialias: !ringan, powerPreference: "high-performance" });
@@ -52,16 +55,19 @@ export function buatDunia(kanvas: HTMLCanvasElement, ringan: boolean): Dunia | n
   renderer.toneMappingExposure = 1.05;
 
   const adegan = new Scene();
-  adegan.background = new Color("#05071a");
-  adegan.fog = new FogExp2(new Color("#1a1638"), 0.0042);
+  const latar = new Color("#05071a");
+  adegan.background = latar;
+  const kabut = new FogExp2(new Color("#1a1638"), 0.0042);
+  adegan.fog = kabut;
 
   /* Bidang dekat 0,5 menjaga ketelitian kedalaman, supaya permukaan sungai tidak "tenggelam" ke tanah dari kejauhan. */
   const kamera = new PerspectiveCamera(45, 1, 0.5, 2000);
 
-  adegan.add(new AmbientLight(new Color("#6f7fd0"), 1.1));
-  adegan.add(new HemisphereLight(new Color("#8ea0ff"), new Color("#2a1a10"), 1.3));
-  const cahayaBulan = new DirectionalLight(new Color("#b4c4ff"), 1.8);
-  adegan.add(cahayaBulan);
+  const ambien = new AmbientLight(new Color("#6f7fd0"), 1.1);
+  const hemi = new HemisphereLight(new Color("#8ea0ff"), new Color("#2a1a10"), 1.3);
+  /* Sinar dari bulan saat malam, dari matahari saat siang dan sore. */
+  const cahayaLangit = new DirectionalLight(new Color("#b4c4ff"), 1.8);
+  adegan.add(ambien, hemi, cahayaLangit);
 
   const langit = buatLangit(ringan);
   const alam = buatAlam(ringan);
@@ -69,7 +75,6 @@ export function buatDunia(kanvas: HTMLCanvasElement, ringan: boolean): Dunia | n
   const api = buatApi(ringan);
   const lentera = buatLentera();
   adegan.add(langit.grup, alam.grup, air.grup, api.grup, lentera.grup);
-  cahayaBulan.position.copy(langit.arahBulan).multiplyScalar(200);
 
   let komposer: EffectComposer | null = null;
   let bloom: UnrealBloomPass | null = null;
@@ -84,6 +89,50 @@ export function buatDunia(kanvas: HTMLCanvasElement, ringan: boolean): Dunia | n
 
   const skalaTitik = [langit.bahanBintang, alam.bahanKunang, api.bahanBara];
   skalaTitik.forEach((b) => (b.uniforms.uSkala.value = rasioPiksel));
+
+  const suasana = buatSuasana(tema);
+  function terapkanSuasana() {
+    const s = suasana.kini;
+    latar.copy(s.latar);
+    kabut.color.copy(s.kabut);
+    kabut.density = s.kepadatanKabut;
+    const u = langit.bahanKubah.uniforms;
+    u.uAtas.value.copy(s.langitAtas);
+    u.uTengah.value.copy(s.langitTengah);
+    u.uCakrawala.value.copy(s.cakrawala);
+    u.uHangat.value.copy(s.hangat);
+    u.uArahHangat.value.copy(s.arahHangat);
+    langit.bahanBintang.uniforms.uRedup.value = s.bintang;
+    langit.bulan.material.opacity = s.bulan;
+    langit.bulan.visible = s.bulan > 0.01;
+    langit.bulan.position.copy(s.arahLangit).multiplyScalar(480);
+    langit.matahari.material.color.copy(s.warnaMatahari);
+    langit.matahari.material.opacity = s.matahari;
+    langit.matahari.visible = s.matahari > 0.01;
+    langit.matahari.position.copy(s.arahLangit).multiplyScalar(480);
+    langit.matahari.scale.setScalar(s.ukuranMatahari);
+    langit.halo.material.color.copy(s.warnaHalo);
+    langit.halo.material.opacity = s.halo;
+    langit.halo.position.copy(s.arahLangit).multiplyScalar(470);
+    langit.halo.scale.setScalar(s.ukuranHalo);
+    ambien.color.copy(s.warnaAmbien);
+    ambien.intensity = s.ambien;
+    hemi.color.copy(s.hemiAtas);
+    hemi.groundColor.copy(s.hemiBawah);
+    hemi.intensity = s.hemi;
+    cahayaLangit.color.copy(s.warnaSinar);
+    cahayaLangit.intensity = s.sinar;
+    cahayaLangit.position.copy(s.arahLangit).multiplyScalar(200);
+    alam.bahanTanah.color.copy(s.tanah);
+    alam.bahanBukit[0].color.copy(s.bukitJauh);
+    alam.bahanBukit[1].color.copy(s.bukitDekat);
+    alam.bahanKunang.uniforms.uRedup.value = s.kunang;
+    air.bahanAir.uniforms.uDalam.value.copy(s.airDalam);
+    air.bahanAir.uniforms.uTerang.value.copy(s.airTerang);
+    if (bloom) bloom.strength = s.bloom;
+    renderer.toneMappingExposure = s.pajanan;
+  }
+  terapkanSuasana();
 
   let lebar = 1;
   let tinggi = 1;
@@ -142,6 +191,10 @@ export function buatDunia(kanvas: HTMLCanvasElement, ringan: boolean): Dunia | n
       keadaan = k;
       aturPerahu();
     },
+    aturSuasana(t, langsung) {
+      suasana.atur(t, langsung);
+      if (langsung) terapkanSuasana();
+    },
     sentuh(x, y) {
       ndc.set((x / lebar) * 2 - 1, -(y / tinggi) * 2 + 1);
       raycaster.setFromCamera(ndc, kamera);
@@ -172,6 +225,7 @@ export function buatDunia(kanvas: HTMLCanvasElement, ringan: boolean): Dunia | n
       penunjukHalus.lerp(penunjuk, diam ? 1 : 1 - Math.exp(-dt * 3));
       gulirHalus += (gulir - gulirHalus) * (diam ? 1 : 1 - Math.exp(-dt * 6));
       besar += ((keadaan.apiBesar ? 1 : 0) - besar) * (diam ? 1 : 1 - Math.exp(-dt * 3));
+      if (suasana.maju(diam ? 1 : 1 - Math.exp(-dt * 1.4))) terapkanSuasana();
 
       /* Saat halaman digulir, pandangan naik ke langit sehingga teks berada di atas latar yang tenang. */
       kanan.subVectors(lihatSekarang, posSekarang).cross(kamera.up).normalize();

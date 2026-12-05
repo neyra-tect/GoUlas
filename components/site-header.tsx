@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Menu, Pause, Play, X } from "lucide-react";
 import { useLayoutEffect, useState } from "react";
 import { LogoApi } from "./doodles";
+import { PilihTema } from "./pilih-tema";
 import { useGoUlas, useSudahTerbaca } from "@/lib/store";
 import { cn } from "@/lib/cn";
 
@@ -37,7 +38,7 @@ export function TombolJeda({ className }: { className?: string }) {
         "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors",
         dijeda
           ? "border-emas/50 bg-emas/15 text-emas"
-          : "border-white/12 text-redup hover:border-white/25 hover:text-krem",
+          : "border-kabut/12 text-redup hover:border-kabut/25 hover:text-krem",
         className,
       )}
     >
@@ -99,11 +100,12 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <TombolJeda className="ml-auto hidden sm:inline-flex lg:ml-2" />
+        <PilihTema className="ml-auto lg:ml-2" />
+        <TombolJeda className="hidden sm:inline-flex" />
 
         <button
           type="button"
-          className="ml-auto inline-flex size-12 items-center justify-center rounded-full border border-white/12 text-krem sm:ml-0 lg:hidden"
+          className="inline-flex size-12 items-center justify-center rounded-full border border-kabut/12 text-krem lg:hidden"
           aria-expanded={buka}
           aria-controls="menu-ponsel"
           aria-label={buka ? "Tutup menu" : "Buka menu"}
@@ -138,7 +140,7 @@ export function SiteHeader() {
                     aria-current={aktif(pathname, m.href) ? "page" : undefined}
                     className={cn(
                       "flex min-h-13 items-center rounded-2xl px-4 font-serif text-xl",
-                      aktif(pathname, m.href) ? "bg-gradient-to-br from-emas to-api text-malam" : "hover:bg-white/6",
+                      aktif(pathname, m.href) ? "bg-gradient-to-br from-emas to-api text-malam" : "hover:bg-kabut/6",
                     )}
                   >
                     {m.label}

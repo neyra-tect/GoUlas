@@ -22,7 +22,7 @@ export function ApiBeranda() {
         aria-pressed={besar}
         className={cn(
           "group inline-flex min-h-11 items-center gap-2.5 rounded-full border px-4 text-sm font-semibold transition-colors",
-          besar ? "border-api/60 bg-api/15 text-emas" : "border-white/15 text-krem/85 hover:border-white/30",
+          besar ? "border-api/60 bg-api/15 text-emas" : "border-kabut/15 text-krem/85 hover:border-kabut/30",
         )}
       >
         <span className="relative flex size-5 items-center justify-center">

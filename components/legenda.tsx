@@ -1,9 +1,8 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { motion, useScroll } from "motion/react";
 import { BookOpen, X } from "lucide-react";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { judulLegenda, paragrafLegenda, sumberLegenda } from "@/lib/legenda";
 
 function IsiLegenda() {
@@ -15,42 +14,6 @@ function IsiLegenda() {
         </p>
       ))}
     </>
-  );
-}
-
-/* Selendang sutra ungu Dewi Setyowati memanjang mengikuti seberapa jauh legenda dibaca. */
-function Selendang({ progres }: { progres: ReturnType<typeof useScroll>["scrollYProgress"] }) {
-  return (
-    <div className="sticky top-[9rem] z-10 -mx-6 border-b border-tinta/10 bg-kertas/95 px-6 py-2.5 sm:top-[9.5rem] sm:-mx-12 sm:px-12">
-      <div className="flex items-center gap-3">
-        <span className="label-kecil shrink-0 text-tinta/75">Selendang baca</span>
-        <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-tinta/10">
-          <motion.div
-            className="absolute inset-0 origin-left rounded-full bg-gradient-to-r from-[#6b3fa0] via-[#9b5de5] to-[#c77dff]"
-            style={{ scaleX: progres }}
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function LegendaBaca() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.8", "end 0.7"] });
-
-  return (
-    <article ref={ref} aria-labelledby="judul-legenda" className="kertas px-6 pb-10 sm:px-12">
-      <Selendang progres={scrollYProgress} />
-      <p className="label-kecil pt-8 text-[#a8470f]">Cerita rakyat Bojonegoro</p>
-      <h3 id="judul-legenda" className="mt-2 font-serif text-3xl font-medium sm:text-4xl">
-        {judulLegenda}
-      </h3>
-      <p className="mt-2 text-sm text-tinta/65">({sumberLegenda})</p>
-      <div className="mt-6 max-w-[66ch] space-y-5 font-serif text-[1.15rem] leading-[1.85]">
-        <IsiLegenda />
-      </div>
-    </article>
   );
 }
 

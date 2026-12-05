@@ -190,6 +190,7 @@ export function buatAir() {
 
   return {
     grup,
+    bahanAir: bahan,
     aturPerahu(t: number) {
       tTujuan = t;
     },

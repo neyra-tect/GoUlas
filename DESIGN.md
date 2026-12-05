@@ -27,6 +27,17 @@ Membaca ini sebagai: media belajar sastra lokal untuk siswa kelas VIII SMP, deng
 | Bacaan panjang | kertas `#f6eedf`, tinta `#2a1f17` | Legenda dan contoh resensi dibaca di lembar terang, lebih nyaman untuk teks panjang. |
 | Selendang | ungu `#6b3fa0` ke `#c77dff` | Selendang ungu Dewi Setyowati, hanya untuk bilah kemajuan membaca legenda. |
 
+## Tema: siang, sore, malam
+
+Palet di atas adalah tema **malam** (bawaan). Ada dua tema lain, dipilih pemilik pada 2026-12-05.
+
+- **Cara memilih.** Saat pertama dibuka, tema mengikuti jam perangkat: siang 06.00–14.59, sore 15.00–17.59, malam 18.00–05.59. Tombol di header (ikon matahari, senja, atau bulan) mengganti tema; pilihan disimpan di perangkat. "Ikuti jam" mengembalikan ke otomatis. Skrip kecil di `<head>` memasang tema sebelum halaman digambar, jadi warna tidak berkedip.
+- **Peran warna.** Di CSS, `malam` berarti latar dasar dan `krem` berarti teks utama. Di tema siang keduanya bertukar, sehingga komponen tidak perlu tahu tema yang sedang aktif. Garis dan bayangan tipis memakai `kabut` (putih di tema gelap, cokelat tua di tema siang), bukan `white`.
+- **Siang.** Langit biru, matahari tinggi, tanah dan pohon hijau. Antarmuka terang: panel krem `#fdf9f2`, teks `#2a1f17`, redup `#5c4a3c`. Aksen digelapkan supaya terbaca di latar terang: api `#b0440c`, emas `#8a5600`, sungai `#1b5ea3`, jati `#1c6e44`, bata `#b0312b`. Tidak ada kunang-kunang dan bintang. Dunia 3D tidak diberi lapisan putih; teks hero dibaca di atas papan krem kecil (`.papan-hero`) selebar teksnya.
+- **Sore.** Senja ungu-jingga dengan matahari rendah di arah hulu dan sedikit bintang. Antarmuka tetap gelap, tetapi hangat (dasar `#150b17`, redup `#d2b8b2`). Kunang-kunang mulai muncul.
+- **Kontras terukur.** Semua teks dan aksen di ketiga tema lolos 4,5:1 di atas panel. Angka terendah 4,71:1 (api di kotak api/10, tema siang).
+- **Dunia 3D** bergeser perlahan dari suasana lama ke suasana baru (langit, matahari/bulan, cahaya, kabut, bukit, sungai). Saat animasi dijeda, pergantiannya langsung.
+
 ## Tipografi
 
 - **Fraunces** (serif, judul dan bacaan legenda): nada bercerita, cocok untuk cerita rakyat.
@@ -39,9 +50,18 @@ Membaca ini sebagai: media belajar sastra lokal untuk siswa kelas VIII SMP, deng
 - **Bayangan** hanya sebagai penanda elevasi: header, navigasi bagian, dan lembar kertas legenda.
 - **Teks di atas dunia 3D** selalu berada di atas selubung gelap; di layar lebar sisi kiri dibuat pekat.
 
+## Halaman tanpa gulir
+
+- **Halaman tidak digulir.** Setiap halaman pas satu layar (`h-dvh`). Isi dibagi ke beberapa layar oleh `<Panggung>` (`components/panggung.tsx`): layar pertama adalah pembuka di atas dunia 3D, lalu setiap bab tampil di panel.
+- **Isi panjang dipecah otomatis.** Blok di setiap bab diukur di perangkat siswa dan disusun ke layar sebanyak yang muat. Subjudul ikut ke layar berikutnya bersama isinya, dan baris kisi tidak dipotong. Blok yang lebih tinggi dari satu layar (latihan interaktif, tabel panjang di HP) mendapat layar sendiri dan bisa digulir di dalam panel.
+- **Pindah layar:** tombol Sebelumnya/Berikutnya, daftar bab di bilah bawah (pilihan bab di HP), tombol panah atau Page Up/Down, roda mouse, dan usap ke kiri atau kanan. Di layar pertama dan terakhir, tombol berpindah ke halaman sebelum atau sesudahnya.
+- **Kamera dunia 3D** naik ke langit saat siswa masuk ke isi, menggantikan efek gulir sebelumnya.
+- **Footer dihapus dari tata letak.** Sumber legenda sudah tercantum di Profil.
+- **Satu lebar untuk semua wadah: `max-w-6xl` (1152 px).** Header, pembuka, panel, dan bilah bawah segaris di setiap halaman. Paragraf, daftar, dan kotak catatan di dalam panel dibatasi 70ch.
+
 ## Hierarki kartu
 
-- Kartu perhentian: perhentian berikutnya yang belum selesai ditonjolkan (lebih lebar, berbingkai warna subbab); yang lain setara.
+- Kartu perhentian: perhentian berikutnya yang belum selesai ditonjolkan (berbingkai warna subbab dan berlabel "Perhentian berikutnya"); yang lain setara.
 - Kartu langkah di Petunjuk dan kartu kolom di Ruang Menulis sengaja seragam, karena isinya berurutan dan setara (langkah 1 sampai 6, kolom 1 sampai 9).
 
 ## Aksesibilitas yang wajib dijaga
@@ -56,4 +76,7 @@ Membaca ini sebagai: media belajar sastra lokal untuk siswa kelas VIII SMP, deng
 
 - 2026-12-03: nuansa malam dipertahankan (menggantikan palet cokelat tanah di dokumen konsep).
 - 2026-12-03: logo nyala yang baru dipakai.
+- 2026-12-05: panel isi dilebarkan agar segaris dengan header, hero, dan footer (audit 002, temuan 2, opsi A).
+- 2026-12-05: halaman dibuat tanpa gulir; isi dipecah per layar.
+- 2026-12-05: tiga tema (siang, sore, malam), awalnya mengikuti jam dan bisa diganti lewat tombol; tema siang memakai antarmuka terang.
 - Tombol "Mulai Belajar" di Beranda berasal dari dokumen konsep dan belum diputuskan untuk diganti (temuan audit 20).

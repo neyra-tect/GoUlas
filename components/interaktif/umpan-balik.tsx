@@ -33,7 +33,7 @@ export function Skor({ benar, total, onUlang }: { benar: number; total: number; 
         <p className="font-bold" aria-live="polite">
           Benar {benar} dari {total}
         </p>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-kabut/10" aria-hidden="true">
           <motion.div
             className="h-full rounded-full bg-gradient-to-r from-emas to-api"
             initial={false}

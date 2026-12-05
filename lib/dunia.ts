@@ -19,18 +19,23 @@ type DuniaState = {
   siap: boolean;
   apiBesar: boolean;
   sorot: Sentuhan;
+  /* Seberapa jauh siswa menyusuri layar halaman: 0 di layar pembuka. Kamera naik ke langit saat isi dibaca. */
+  gulir: number;
   aturSiap: (siap: boolean) => void;
   aturApi: (besar: boolean) => void;
   aturSorot: (sorot: Sentuhan) => void;
+  aturGulir: (gulir: number) => void;
 };
 
 export const useDunia = create<DuniaState>()((set) => ({
   siap: false,
   apiBesar: false,
   sorot: null,
+  gulir: 0,
   aturSiap: (siap) => set({ siap }),
   aturApi: (apiBesar) => set({ apiBesar }),
   aturSorot: (sorot) => set((s) => (s.sorot === sorot ? s : { sorot })),
+  aturGulir: (gulir) => set({ gulir }),
 }));
 
 export function namaPose(pathname: string): NamaPose {

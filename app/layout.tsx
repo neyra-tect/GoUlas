@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { DuniaLatar } from "@/components/dunia/dunia-latar";
 import { Providers } from "@/components/providers";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { skripTema } from "@/lib/tema-skrip";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -36,15 +36,24 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" data-gerak="hidup" className={`${jakarta.variable} ${fraunces.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+    <html
+      lang="id"
+      data-gerak="hidup"
+      data-tema="malam"
+      suppressHydrationWarning
+      className={`${jakarta.variable} ${fraunces.variable} h-full antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: skripTema }} />
+      </head>
+      <body className="h-full overflow-hidden">
         <Providers>
           <DuniaLatar />
           <SiteHeader />
-          <main id="isi" className="relative z-10 flex-1">
+          {/* Setiap halaman pas satu layar; isi panjang dibagi ke beberapa layar oleh <Panggung>. */}
+          <main id="isi" className="relative z-10 h-dvh">
             {children}
           </main>
-          <SiteFooter />
         </Providers>
       </body>
     </html>

@@ -55,7 +55,7 @@ export function SimulasiTombol() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="rounded-2xl border border-white/12 bg-malam/50 px-4 py-3"
+              className="rounded-2xl border border-kabut/12 bg-malam/50 px-4 py-3"
             >
               <strong>{aktif.label}:</strong> {aktif.hasil}
             </motion.p>

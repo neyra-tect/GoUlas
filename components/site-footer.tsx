@@ -17,7 +17,7 @@ export function SiteFooter() {
               Media belajar mengulas karya fiksi untuk siswa kelas VIII SMP, bersama Legenda Asal Usul Bojonegoro.
             </p>
           </div>
-          <nav aria-label="Tautan kaki halaman">
+          {/* <nav aria-label="Tautan kaki halaman">
             <ul className="grid grid-cols-2 gap-x-4 font-semibold">
               {[
                 ["/petunjuk", "Petunjuk"],
@@ -36,9 +36,9 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-          </nav>
+          </nav> */}
         </div>
-        <p className="mt-10 border-t border-white/10 pt-5 text-sm text-redup">
+        <p className="mt-10 border-t border-kabut/10 pt-5 text-sm text-redup">
           Legenda disadur dari Perpustakaan Digital Budaya Indonesia.
         </p>
       </div>

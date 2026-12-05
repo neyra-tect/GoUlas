@@ -13,6 +13,8 @@
   --color-ungu: #b593ff;
   --color-kertas: #f6eedf;
   --color-tinta: #2a1f17;
+  /* Warna tipis untuk garis dan bayangan permukaan: terang di tema gelap, gelap di tema siang. */
+  --color-kabut: #ffffff;
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
@@ -43,20 +45,139 @@
   }
 }
 
+
+/*
+ * Tiga tema: malam (bawaan), sore, dan siang. Tema dipasang lewat atribut data-tema pada <html>
+ * oleh skrip kecil di <head>, sebelum halaman digambar, supaya warna tidak berkedip.
+ * "malam" dan "krem" adalah peran, bukan warna tetap: malam = latar dasar, krem = teks utama.
+ * Di tema siang keduanya bertukar (latar krem terang, teks cokelat tua), dan warna aksen digelapkan supaya tetap terbaca.
+ */
+:root {
+  --latar-body:
+    radial-gradient(120% 70% at 75% 110%, rgb(255 120 60 / 0.16), transparent 60%),
+    radial-gradient(90% 60% at 15% 0%, rgb(80 70 180 / 0.22), transparent 60%),
+    linear-gradient(180deg, #05071a 0%, #0c1130 55%, #160f2e 100%);
+  --kaca-latar: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.01)), rgb(10 14 38 / 0.92);
+  --kaca-garis: rgb(255 255 255 / 0.1);
+  --pekat-latar: rgb(7 10 28 / 0.9);
+  --pekat-pekat: rgb(7 10 28 / 0.98);
+  --pekat-bayangan: 0 18px 40px -24px rgb(0 0 0 / 0.95);
+  --tipis-latar: rgb(255 255 255 / 0.045);
+  --tipis-garis: rgb(255 255 255 / 0.09);
+  --tombol-kaca: rgb(12 16 40 / 0.88);
+  --tombol-kaca-sorot: rgb(22 27 58 / 0.95);
+  --tombol-kaca-garis: rgb(255 255 255 / 0.18);
+  --tombol-kaca-garis-sorot: rgb(255 255 255 / 0.32);
+  --teks-kuat: #fff7e8;
+  --teks-api: linear-gradient(100deg, #ffe2a3 0%, #ffb15c 40%, #ff7a3d 75%, #ff5e5e 100%);
+  --selubung-dunia:
+    radial-gradient(130% 90% at 50% 40%, transparent 55%, rgb(3 4 14 / 0.7) 100%),
+    linear-gradient(180deg, rgb(3 4 14 / 0.35) 0%, transparent 18%);
+  --selubung-hero:
+    radial-gradient(80% 70% at 15% 85%, rgb(4 6 20 / 0.78), transparent 70%),
+    linear-gradient(0deg, rgb(4 6 20 / 0.7) 0%, transparent 45%);
+  --selubung-hero-lebar:
+    linear-gradient(90deg, rgb(4 6 20 / 0.9) 0%, rgb(4 6 20 / 0.82) 38%, rgb(4 6 20 / 0.35) 58%, transparent 72%),
+    linear-gradient(0deg, rgb(4 6 20 / 0.7) 0%, transparent 45%);
+}
+
+/* Sore: senja ungu kemerahan. Antarmuka tetap gelap, tetapi hangat. */
+html[data-tema="sore"] {
+  --color-malam: #150b17;
+  --color-malam-2: #26132b;
+  --color-krem: #f7e9da;
+  --color-redup: #d2b8b2;
+  --latar-body:
+    radial-gradient(120% 70% at 75% 110%, rgb(255 140 70 / 0.3), transparent 60%),
+    radial-gradient(90% 60% at 15% 0%, rgb(150 70 140 / 0.3), transparent 60%),
+    linear-gradient(180deg, #1c1036 0%, #4a2148 55%, #8a3f3a 100%);
+  --kaca-latar: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.01)), rgb(30 14 30 / 0.92);
+  --pekat-latar: rgb(24 11 25 / 0.9);
+  --pekat-pekat: rgb(24 11 25 / 0.98);
+  --tombol-kaca: rgb(34 16 34 / 0.88);
+  --tombol-kaca-sorot: rgb(50 24 48 / 0.95);
+  --selubung-dunia:
+    radial-gradient(130% 90% at 50% 40%, transparent 55%, rgb(20 8 20 / 0.6) 100%),
+    linear-gradient(180deg, rgb(20 8 20 / 0.3) 0%, transparent 18%);
+  --selubung-hero:
+    radial-gradient(80% 70% at 15% 85%, rgb(22 10 22 / 0.8), transparent 70%),
+    linear-gradient(0deg, rgb(22 10 22 / 0.72) 0%, transparent 45%);
+  --selubung-hero-lebar:
+    linear-gradient(90deg, rgb(22 10 22 / 0.9) 0%, rgb(22 10 22 / 0.82) 38%, rgb(22 10 22 / 0.35) 58%, transparent 72%),
+    linear-gradient(0deg, rgb(22 10 22 / 0.72) 0%, transparent 45%);
+}
+
+/* Siang: langit cerah, antarmuka terang dengan teks cokelat tua. */
+html[data-tema="siang"] {
+  color-scheme: light;
+  --color-malam: #fbf6ec;
+  --color-malam-2: #f1e7d6;
+  --color-krem: #2a1f17;
+  --color-redup: #5c4a3c;
+  --color-api: #b0440c;
+  --color-emas: #8a5600;
+  --color-sungai: #1b5ea3;
+  --color-jati: #1c6e44;
+  --color-bata: #b0312b;
+  --color-ungu: #6a3dae;
+  --color-kabut: #2a1f17;
+  --latar-body:
+    radial-gradient(90% 60% at 80% 0%, rgb(255 244 200 / 0.7), transparent 60%),
+    linear-gradient(180deg, #7fbbe8 0%, #b9dbf2 55%, #e8eedc 100%);
+  --kaca-latar: rgb(253 249 242 / 0.94);
+  --kaca-garis: rgb(42 31 23 / 0.12);
+  --pekat-latar: rgb(253 249 242 / 0.9);
+  --pekat-pekat: rgb(253 249 242 / 0.98);
+  --pekat-bayangan: 0 18px 40px -24px rgb(40 30 20 / 0.45);
+  --tipis-latar: rgb(42 31 23 / 0.035);
+  --tipis-garis: rgb(42 31 23 / 0.12);
+  --tombol-kaca: rgb(253 249 242 / 0.92);
+  --tombol-kaca-sorot: rgb(255 255 255 / 0.98);
+  --tombol-kaca-garis: rgb(42 31 23 / 0.2);
+  --tombol-kaca-garis-sorot: rgb(42 31 23 / 0.38);
+  --teks-kuat: #1a120c;
+  --teks-api: linear-gradient(100deg, #b0440c 0%, #c2410c 50%, #9f2a1c 100%);
+  /*
+   * Siang tanpa kabut putih di atas dunia 3D: hanya bayangan hijau tua yang tipis di bawah kiri.
+   * Teks hero dibaca di atas papan krem kecil (lihat .papan-hero).
+   */
+  --selubung-dunia: none;
+  --selubung-hero: linear-gradient(0deg, rgb(20 40 24 / 0.18) 0%, transparent 35%);
+  --selubung-hero-lebar: radial-gradient(55% 60% at 12% 80%, rgb(20 40 24 / 0.16), transparent 70%);
+}
+
+/*
+ * Papan krem di belakang teks hero tema siang. Hanya selebar teksnya, jadi dunia 3D di sekitarnya tetap cerah.
+ * Margin negatif menjaga huruf tetap segaris dengan logo di header.
+ */
+html[data-tema="siang"] .papan-hero {
+  width: fit-content;
+  margin-left: -1.5rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-radius: 1.75rem;
+  background: rgb(253 249 242 / 0.86);
+  border: 1px solid rgb(42 31 23 / 0.1);
+  box-shadow: 0 24px 50px -30px rgb(40 30 20 / 0.5);
+  backdrop-filter: blur(10px);
+}
+@media (max-width: 639px) {
+  html[data-tema="siang"] .papan-hero {
+    margin-left: -0.75rem;
+    padding: 1rem 0.75rem 1.25rem;
+  }
+}
+
 @layer base {
   html {
     color-scheme: dark;
-    scroll-padding-top: 6rem;
+    overflow: hidden;
     -webkit-tap-highlight-color: transparent;
     background: var(--color-malam);
   }
 
   body {
-    /* Latar cadangan jika WebGL tidak tersedia: langit malam bergradasi. */
-    background:
-      radial-gradient(120% 70% at 75% 110%, rgb(255 120 60 / 0.16), transparent 60%),
-      radial-gradient(90% 60% at 15% 0%, rgb(80 70 180 / 0.22), transparent 60%),
-      linear-gradient(180deg, #05071a 0%, #0c1130 55%, #160f2e 100%);
+    /* Latar cadangan jika WebGL tidak tersedia: langit bergradasi sesuai tema. */
+    background: var(--latar-body);
     background-attachment: fixed;
     color: var(--color-krem);
     font-size: 1.0625rem;
@@ -88,7 +209,7 @@
   }
 
   strong {
-    color: #fff7e8;
+    color: var(--teks-kuat);
     font-weight: 700;
   }
 
@@ -116,10 +237,8 @@
 @layer components {
   /* Panel isi: permukaan malam yang pekat dan rata, tanpa blur dan tanpa bayangan, supaya bacaan tenang di atas dunia 3D. */
   .kaca {
-    background:
-      linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.01)),
-      rgb(10 14 38 / 0.92);
-    border: 1px solid rgb(255 255 255 / 0.1);
+    background: var(--kaca-latar);
+    border: 1px solid var(--kaca-garis);
   }
 
   /*
@@ -127,15 +246,15 @@
    * Bayangan menandai bahwa keduanya melayang di atas halaman.
    */
   .kaca-pekat {
-    background: rgb(7 10 28 / 0.9);
-    border: 1px solid rgb(255 255 255 / 0.1);
-    box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.95);
+    background: var(--pekat-latar);
+    border: 1px solid var(--kaca-garis);
+    box-shadow: var(--pekat-bayangan);
     backdrop-filter: blur(18px) saturate(150%);
   }
 
   .kaca-tipis {
-    background: rgb(255 255 255 / 0.045);
-    border: 1px solid rgb(255 255 255 / 0.09);
+    background: var(--tipis-latar);
+    border: 1px solid var(--tipis-garis);
   }
 
   .tombol {
@@ -164,8 +283,8 @@
 
   .tombol-kaca {
     color: var(--color-krem);
-    background: rgb(12 16 40 / 0.88);
-    border: 1px solid rgb(255 255 255 / 0.18);
+    background: var(--tombol-kaca);
+    border: 1px solid var(--tombol-kaca-garis);
   }
 
   @media (hover: hover) {
@@ -178,8 +297,8 @@
         inset 0 1px 0 rgb(255 255 255 / 0.45);
     }
     .tombol-kaca:hover {
-      background: rgb(22 27 58 / 0.95);
-      border-color: rgb(255 255 255 / 0.32);
+      background: var(--tombol-kaca-sorot);
+      border-color: var(--tombol-kaca-garis-sorot);
     }
   }
   .tombol:active {
@@ -191,7 +310,7 @@
 
   /* Judul dengan cahaya api: dipakai untuk kata kunci di judul besar. */
   .teks-api {
-    background: linear-gradient(100deg, #ffe2a3 0%, #ffb15c 40%, #ff7a3d 75%, #ff5e5e 100%);
+    background: var(--teks-api);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -219,9 +338,7 @@
 
   /* Vinyet tipis di tepi layar agar teks di atas dunia 3D tetap kontras. */
   .selubung-dunia {
-    background:
-      radial-gradient(130% 90% at 50% 40%, transparent 55%, rgb(3 4 14 / 0.7) 100%),
-      linear-gradient(180deg, rgb(3 4 14 / 0.35) 0%, transparent 18%);
+    background: var(--selubung-dunia);
   }
 
   /*
@@ -229,15 +346,11 @@
    * karena sungai dan lentera yang terang bisa lewat tepat di belakang judul.
    */
   .selubung-hero {
-    background:
-      radial-gradient(80% 70% at 15% 85%, rgb(4 6 20 / 0.78), transparent 70%),
-      linear-gradient(0deg, rgb(4 6 20 / 0.7) 0%, transparent 45%);
+    background: var(--selubung-hero);
   }
   @media (min-width: 768px) {
     .selubung-hero {
-      background:
-        linear-gradient(90deg, rgb(4 6 20 / 0.9) 0%, rgb(4 6 20 / 0.82) 38%, rgb(4 6 20 / 0.35) 58%, transparent 72%),
-        linear-gradient(0deg, rgb(4 6 20 / 0.7) 0%, transparent 45%);
+      background: var(--selubung-hero-lebar);
     }
   }
 }
@@ -245,7 +358,7 @@
 /* Di layar kecil, blur kaca diganti latar pekat agar ringan. */
 @media (max-width: 767px) {
   .kaca-pekat {
-    background: rgb(7 10 28 / 0.98);
+    background: var(--pekat-pekat);
     backdrop-filter: none;
   }
 }

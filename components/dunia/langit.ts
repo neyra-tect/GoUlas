@@ -30,6 +30,7 @@ export function buatLangit(ringan: boolean) {
         uTengah: { value: new Color("#0d0f2e") },
         uCakrawala: { value: new Color("#2a1d4a") },
         uHangat: { value: new Color("#8a3a2a") },
+        uArahHangat: { value: new Vector3(1, 0, 0) },
       },
       vertexShader: /* glsl */ `
         varying vec3 vArah;
@@ -43,12 +44,15 @@ export function buatLangit(ringan: boolean) {
         uniform vec3 uTengah;
         uniform vec3 uCakrawala;
         uniform vec3 uHangat;
+        uniform vec3 uArahHangat;
         varying vec3 vArah;
         void main() {
           float h = vArah.y;
           vec3 c = mix(uCakrawala, uTengah, smoothstep(0.0, 0.22, h));
           c = mix(c, uAtas, smoothstep(0.22, 0.85, h));
-          float hangat = pow(max(0.0, 1.0 - abs(h) * 5.0), 2.0) * smoothstep(-0.3, 0.9, vArah.x);
+          /* Cahaya hangat di cakrawala, paling kuat ke arah matahari (atau ke timur saat malam). */
+          float arahHangat = dot(normalize(vec3(vArah.x, 0.0, vArah.z)), uArahHangat);
+          float hangat = pow(max(0.0, 1.0 - abs(h) * 5.0), 2.0) * smoothstep(-0.3, 0.9, arahHangat);
           c += uHangat * hangat * 0.45;
           c = mix(c, uCakrawala * 0.35, smoothstep(0.0, -0.2, h));
           gl_FragColor = vec4(c, 1.0);
@@ -82,7 +86,7 @@ export function buatLangit(ringan: boolean) {
     depthWrite: false,
     blending: AdditiveBlending,
     fog: false,
-    uniforms: { uWaktu: { value: 0 }, uSkala: { value: 1 }, uWarna: { value: new Color("#e9ecff") } },
+    uniforms: { uWaktu: { value: 0 }, uSkala: { value: 1 }, uWarna: { value: new Color("#e9ecff") }, uRedup: { value: 1 } },
     vertexShader: /* glsl */ `
       attribute float aAcak;
       attribute float aUkuran;
@@ -98,10 +102,11 @@ export function buatLangit(ringan: boolean) {
     `,
     fragmentShader: /* glsl */ `
       uniform vec3 uWarna;
+      uniform float uRedup;
       varying float vKedip;
       void main() {
         float r = length(gl_PointCoord - 0.5);
-        float a = pow(smoothstep(0.5, 0.0, r), 2.0) * vKedip;
+        float a = pow(smoothstep(0.5, 0.0, r), 2.0) * vKedip * uRedup;
         gl_FragColor = vec4(uWarna * 1.6, a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -134,12 +139,29 @@ export function buatLangit(ringan: boolean) {
   bulan.position.copy(arahBulan).multiplyScalar(480);
   bulan.scale.setScalar(46);
   bulan.renderOrder = -7;
-  grup.add(halo, bulan);
+  /* Matahari untuk tema siang dan sore; saat malam disembunyikan. */
+  const matahari = new Sprite(
+    new SpriteMaterial({
+      map: teksturCahaya(0.12),
+      color: new Color("#fff6dc"),
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      blending: AdditiveBlending,
+      fog: false,
+    }),
+  );
+  matahari.renderOrder = -7;
+  grup.add(halo, bulan, matahari);
 
   return {
     grup,
     arahBulan,
     bahanBintang,
+    bahanKubah: kubah.material,
+    halo,
+    bulan,
+    matahari,
     update(waktu: number, posisiKamera: Vector3) {
       grup.position.copy(posisiKamera);
       bahanBintang.uniforms.uWaktu.value = waktu;

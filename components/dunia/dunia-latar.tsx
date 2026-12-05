@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import type { Dunia, Keadaan } from "./adegan";
 import { bolehSentuhDunia, daftarkanProyektor, namaPose, useDunia } from "@/lib/dunia";
 import { useGoUlas, useSudahTerbaca } from "@/lib/store";
+import { useTema, type Tema } from "@/lib/tema";
 import { daftarSubbab } from "@/lib/subbab";
 import { cn } from "@/lib/cn";
 
@@ -62,10 +63,13 @@ export function DuniaLatar() {
       dunia.current?.ukur(window.innerWidth, window.innerHeight);
       kotor.current = true;
     };
-    const gulir = () => {
-      dunia.current?.aturGulir(window.scrollY / window.innerHeight);
+    /* Halaman tidak digulir lagi; posisi layar di <Panggung> yang menggerakkan kamera. */
+    const gulir = (g: number) => {
+      dunia.current?.aturGulir(g);
       kotor.current = true;
     };
+    let lepasGulir = () => {};
+    let lepasTema = () => {};
     const gerak = (e: PointerEvent) => {
       const d = dunia.current;
       if (!d) return;
@@ -109,7 +113,7 @@ export function DuniaLatar() {
         return;
       }
       /* Saat pembaca jauh di dalam isi, adegan cukup digambar setengah laju untuk menghemat baterai. */
-      if (window.scrollY > window.innerHeight * 1.4) {
+      if (useDunia.getState().gulir > 1.4) {
         lewati = !lewati;
         if (lewati) return;
       }
@@ -120,7 +124,8 @@ export function DuniaLatar() {
 
     import("./adegan").then(({ buatDunia }) => {
       if (mati) return;
-      const d = buatDunia(kanvas, ringan);
+      const tema = (document.documentElement.dataset.tema as Tema | undefined) ?? useTema.getState().tema;
+      const d = buatDunia(kanvas, ringan, tema);
       if (!d) {
         kanvas.remove();
         return;
@@ -129,10 +134,18 @@ export function DuniaLatar() {
       daftarkanProyektor((i) => d.proyeksiLentera(i));
       d.ukur(window.innerWidth, window.innerHeight);
       d.aturPose(poseRef.current, true);
-      d.aturGulir(window.scrollY / window.innerHeight);
+      d.aturGulir(useDunia.getState().gulir);
       d.aturKeadaan(keadaanRef.current);
       window.addEventListener("resize", ukur);
-      window.addEventListener("scroll", gulir, { passive: true });
+      lepasGulir = useDunia.subscribe((st, lalu) => {
+        if (st.gulir !== lalu.gulir) gulir(st.gulir);
+      });
+      /* Ganti tema: langit bergeser perlahan, atau langsung saat animasi dijeda. */
+      lepasTema = useTema.subscribe((st, lalu) => {
+        if (st.tema === lalu.tema) return;
+        d.aturSuasana(st.tema, diamRef.current);
+        kotor.current = true;
+      });
       window.addEventListener("pointermove", gerak, { passive: true });
       document.addEventListener("pointerleave", keluar);
       window.addEventListener("click", klik);
@@ -144,7 +157,8 @@ export function DuniaLatar() {
       mati = true;
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", ukur);
-      window.removeEventListener("scroll", gulir);
+      lepasGulir();
+      lepasTema();
       window.removeEventListener("pointermove", gerak);
       document.removeEventListener("pointerleave", keluar);
       window.removeEventListener("click", klik);
@@ -194,7 +208,7 @@ export function DuniaLatar() {
         ref={tip}
         aria-hidden="true"
         className={cn(
-          "pointer-events-none fixed left-0 top-0 z-50 whitespace-nowrap rounded-full border border-white/15 bg-malam/95 px-3 py-1.5 text-sm font-semibold text-krem transition-opacity",
+          "pointer-events-none fixed left-0 top-0 z-50 whitespace-nowrap rounded-full border border-kabut/15 bg-malam/95 px-3 py-1.5 text-sm font-semibold text-krem transition-opacity",
           teksTip ? "opacity-100" : "opacity-0",
         )}
       >

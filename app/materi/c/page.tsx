@@ -104,11 +104,11 @@ export default function SubbabC() {
         <div className="space-y-4">
           {penilaian.map((p, i) => (
             <div key={p.unsur} className="kaca-tipis overflow-hidden rounded-2xl">
-              <h3 className="border-b border-white/10 bg-api/12 px-5 py-3 font-serif text-xl text-api">
+              <h3 className="border-b border-kabut/10 bg-api/12 px-5 py-3 font-serif text-xl text-api">
                 {i + 1}. {p.unsur}
               </h3>
               <div className="grid gap-0 sm:grid-cols-2">
-                <div className="border-b border-white/10 p-5 sm:border-b-0 sm:border-r">
+                <div className="border-b border-kabut/10 p-5 sm:border-b-0 sm:border-r">
                   <p className="text-sm font-bold uppercase tracking-wider text-jati">Kelebihan</p>
                   <p className="mt-1">{p.lebih}</p>
                 </div>

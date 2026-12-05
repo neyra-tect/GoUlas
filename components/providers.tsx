@@ -3,12 +3,14 @@
 import { MotionConfig } from "motion/react";
 import { useEffect } from "react";
 import { useGoUlas } from "@/lib/store";
+import { useTema } from "@/lib/tema";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const jeda = useGoUlas((s) => s.jedaAnimasi);
 
   useEffect(() => {
     useGoUlas.persist.rehydrate();
+    useTema.getState().mulai();
   }, []);
 
   useEffect(() => {

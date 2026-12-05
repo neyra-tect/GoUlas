@@ -69,7 +69,7 @@ export function PetikUnsur() {
                       "min-h-11 rounded-xl border px-3 font-bold transition-all",
                       j === u
                         ? "border-jati bg-jati text-malam shadow-[0_0_24px_-6px_rgb(95_211_154/0.8)]"
-                        : "border-white/15 bg-white/4 hover:border-white/30",
+                        : "border-kabut/15 bg-kabut/4 hover:border-kabut/30",
                     )}
                   >
                     {u}

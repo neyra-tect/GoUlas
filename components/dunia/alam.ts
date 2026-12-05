@@ -63,8 +63,9 @@ export function buatAlam(ringan: boolean) {
   const dekatKamera = (x: number, z: number) => titikKamera.some((k) => Math.hypot(k.x - x, k.z - z) < 16);
   grup.add(tanah);
 
-  grup.add(punggungBukit(-340, 18, 78, 1.3, "#1d1b44"));
-  grup.add(punggungBukit(-260, 6, 50, 4.1, "#131536"));
+  const bukitJauh = punggungBukit(-340, 18, 78, 1.3, "#1d1b44");
+  const bukitDekat = punggungBukit(-260, 6, 50, 4.1, "#131536");
+  grup.add(bukitJauh, bukitDekat);
 
   /* Pohon jati bergaya low-poly di kedua tepi sungai. */
   const acak = acakTetap(20260927);
@@ -121,7 +122,7 @@ export function buatAlam(ringan: boolean) {
     transparent: true,
     depthWrite: false,
     blending: AdditiveBlending,
-    uniforms: { uWaktu: { value: 0 }, uSkala: { value: 1 }, uWarna: { value: new Color("#ffe58a") } },
+    uniforms: { uWaktu: { value: 0 }, uSkala: { value: 1 }, uWarna: { value: new Color("#ffe58a") }, uRedup: { value: 1 } },
     vertexShader: /* glsl */ `
       attribute float aAcak;
       uniform float uWaktu;
@@ -141,10 +142,11 @@ export function buatAlam(ringan: boolean) {
     `,
     fragmentShader: /* glsl */ `
       uniform vec3 uWarna;
+      uniform float uRedup;
       varying float vNyala;
       void main() {
         float r = length(gl_PointCoord - 0.5);
-        float a = pow(smoothstep(0.5, 0.0, r), 1.6) * vNyala;
+        float a = pow(smoothstep(0.5, 0.0, r), 1.6) * vNyala * uRedup;
         gl_FragColor = vec4(uWarna * 2.2, a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -156,6 +158,8 @@ export function buatAlam(ringan: boolean) {
   return {
     grup,
     bahanKunang,
+    bahanTanah: tanah.material as MeshStandardMaterial,
+    bahanBukit: [bukitJauh.material, bukitDekat.material] as MeshBasicMaterial[],
     update(waktu: number) {
       bahanKunang.uniforms.uWaktu.value = waktu;
     },
