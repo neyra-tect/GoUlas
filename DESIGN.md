@@ -80,5 +80,5 @@ Palet di atas adalah tema **malam** (bawaan). Ada dua tema lain, dipilih pemilik
 - 2026-12-05: halaman dibuat tanpa gulir; isi dipecah per layar.
 - 2026-12-05: tiga tema (siang, sore, malam), awalnya mengikuti jam dan bisa diganti lewat tombol; tema siang memakai antarmuka terang.
 - 2026-12-06: Profil memakai foto pengembang (dipotong setengah badan, `public/profil/pengembang.jpg`). Identitas yang ditampilkan hanya nama, NIM, prodi, fakultas, dan kampus; alamat rumah tidak dipasang karena situs ini publik.
-- 2026-12-06: daftar pustaka di Profil memakai APA 7 dengan indentasi gantung, judul atau nama jurnal miring, dan tautan DOI yang bisa diklik. Isinya hanya rujukan skripsi yang mendasari materi dan legenda, bukan seluruh daftar pustaka skripsi.
+- 2026-12-06: bagian Rujukan di Profil berisi buku teks Bab IV, CP Fase D, dan sumber legenda (Andrian, 2018, format APA); daftar pustaka APA lengkap dari skripsi tidak dipakai.
 - Tombol "Mulai Belajar" di Beranda berasal dari dokumen konsep dan belum diputuskan untuk diganti (temuan audit 20).
