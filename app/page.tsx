@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Map as IkonPeta } from "lucide-react";
+import { Map as IkonPeta } from "lucide-react";
+import { Suspense } from "react";
 import { ApiBeranda } from "@/components/api-beranda";
+import { TombolMulai } from "@/components/tombol-mulai";
 
 export default function Beranda() {
   return (
@@ -24,10 +26,15 @@ export default function Beranda() {
               ceritanya, lalu tulis resensimu sendiri.
             </p>
             <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
-              <Link href="/petunjuk" className="tombol tombol-api min-h-12 px-5 text-base sm:min-h-14 sm:px-7 sm:text-lg">
-                Mulai Belajar
-                <ArrowRight className="size-5" aria-hidden="true" />
-              </Link>
+              <Suspense
+                fallback={
+                  <Link href="/masuk" className="tombol tombol-api min-h-12 px-5 text-base sm:min-h-14 sm:px-7 sm:text-lg">
+                    Mulai Belajar
+                  </Link>
+                }
+              >
+                <TombolMulai />
+              </Suspense>
               <Link href="/materi" className="tombol tombol-kaca min-h-12 px-5 text-base sm:min-h-14 sm:px-6 sm:text-lg">
                 <IkonPeta className="size-5" aria-hidden="true" />
                 Peta Materi

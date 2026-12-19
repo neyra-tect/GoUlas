@@ -1,14 +1,23 @@
 import { BookMarked, Lightbulb, ListChecks, PenLine, Sparkles, Target } from "lucide-react";
 import { CicakPenjaga } from "./cicak-penjaga";
-import { FormLatihan } from "./form-latihan";
+import { Kuis } from "./kuis";
 import { TombolBacaUlang } from "./legenda";
 import { Panggung } from "./panggung";
-import { TandaiSelesai } from "./tandai-selesai";
+import { StatusSubbab } from "./status-subbab";
 import { Daftar, PageHero } from "./ui";
 import { bab } from "@/lib/layar";
 import { ambilSubbab, warnaKelas, type SubbabId } from "@/lib/subbab";
 import { cn } from "@/lib/cn";
 
+/*
+ * Tata letak 6 bagian per subbab (F2):
+ * 1. Pengantar (Tujuan + Ayo Berpikir + CicakPenjaga)
+ * 2. Penjelasan
+ * 3. Contoh / Legenda
+ * 4. Ayo Mencoba + Tantangan Berpikir Kritis
+ * 5. Latihan (Kuis sistem)
+ * 6. Rangkuman (+ status lentera otomatis)
+ */
 export function SubbabShell({
   id,
   ayoBerpikir,
@@ -18,6 +27,7 @@ export function SubbabShell({
   contohKertas = false,
   coba,
   judulCoba,
+  tantangan,
   rangkuman,
   cicak,
   bacaUlang = true,
@@ -31,6 +41,8 @@ export function SubbabShell({
   contohKertas?: boolean;
   coba: React.ReactNode;
   judulCoba: string;
+  /* Tantangan Berpikir Kritis: tugas terbuka sesudah Ayo Mencoba, dijawab dengan kalimat sendiri. */
+  tantangan: React.ReactNode;
   rangkuman: string[];
   cicak: string[];
   bacaUlang?: boolean;
@@ -54,18 +66,16 @@ export function SubbabShell({
       bab={[
         bab(
           "tujuan",
-          "Tujuan",
-          "Tujuan Pembelajaran",
-          <p className="text-lg">
-            Setelah mempelajari bagian ini, {subbab.tujuan.charAt(0).toLowerCase() + subbab.tujuan.slice(1)}
-          </p>,
-          { ikon: ikon(Target) },
-        ),
-        bab(
-          "ayo-berpikir",
-          "Ayo Berpikir",
-          "Ayo Berpikir",
+          "Pengantar",
+          "Tujuan & Ayo Berpikir",
           <>
+            <div className={cn("rounded-2xl border p-4 sm:p-5", w.garis, w.latar)}>
+              <p className={cn("label-kecil", w.teks)}>Tujuan Pembelajaran</p>
+              <p className="mt-1 text-lg">
+                Setelah mempelajari bagian ini, {subbab.tujuan.charAt(0).toLowerCase() + subbab.tujuan.slice(1)}
+              </p>
+            </div>
+            <h3 className="pt-2 font-serif text-2xl font-medium">Ayo Berpikir</h3>
             {ayoBerpikir}
             <CicakPenjaga pesan={cicak} />
           </>,
@@ -76,17 +86,29 @@ export function SubbabShell({
           ikon: ikon(Sparkles),
           kertas: contohKertas,
         }),
-        bab("ayo-mencoba", "Ayo Mencoba", judulCoba, coba, { ikon: ikon(PenLine) }),
+        bab(
+          "ayo-mencoba",
+          "Ayo Mencoba",
+          judulCoba,
+          <>
+            {coba}
+            <div className="border-t border-kabut/12 pt-5">
+              <h3 className="font-serif text-2xl font-medium">Tantangan Berpikir Kritis</h3>
+              <div className="mt-3 space-y-4">{tantangan}</div>
+            </div>
+          </>,
+          { ikon: ikon(PenLine) },
+        ),
         bab(
           "latihan",
           "Latihan",
           "Ayo Berlatih",
           <>
             <p>
-              Kerjakan {subbab.jumlahSoal} soal pilihan ganda berikut. Tulis nama dan nomor absen, lalu tekan Kirim. Skor
-              dan pembahasan langsung muncul. Kalian tidak perlu masuk akun Google.
+              Kerjakan {subbab.jumlahSoal} soal pilihan ganda berikut. Setelah menekan Kirim Jawaban, skor dan
+              pembahasan langsung tampil.
             </p>
-            <FormLatihan url={subbab.form} judul={`Latihan Subbab ${subbab.huruf}`} />
+            <Kuis subbab={subbab} sesudah={sesudah} />
           </>,
           { ikon: ikon(ListChecks) },
         ),
@@ -98,8 +120,9 @@ export function SubbabShell({
             <div className={cn("rounded-2xl border p-6", w.garis, w.latar)}>
               <Daftar butir={rangkuman} />
             </div>
-            <TandaiSelesai subbab={subbab} sesudah={sesudah} />
+            <StatusSubbab subbab={subbab} sesudah={sesudah} />
           </>,
+          { ikon: ikon(Target) },
         ),
       ]}
       sebelum={

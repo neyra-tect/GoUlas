@@ -1,33 +1,22 @@
 import type { Metadata } from "next";
-import { FormLatihan } from "@/components/form-latihan";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { ChecklistKirimResensi, FormResensi } from "@/components/form-resensi";
 import { Panggung } from "@/components/panggung";
-import { ChecklistApi } from "@/components/interaktif/checklist-api";
 import { TombolBacaUlang } from "@/components/legenda";
 import { Reveal } from "@/components/reveal";
 import { Kotak, PageHero } from "@/components/ui";
+import { kolomResensi } from "@/lib/kontrak";
 import { Kisi, bab } from "@/lib/layar";
-import { formResensi } from "@/lib/subbab";
 
 export const metadata: Metadata = { title: "Ruang Menulis" };
-
-const kolom = [
-  { nama: "Nama dan nomor absen", pemandu: "" },
-  { nama: "Identitas karya", pemandu: "Judul, sumber, dan penyadur." },
-  { nama: "Ringkasan cerita", pemandu: "Tiga sampai empat kalimat. Ceritanya berkisah tentang …" },
-  { nama: "Tokoh dan sifatnya", pemandu: "Tokoh … digambarkan …, terbukti ketika …" },
-  { nama: "Latar", pemandu: "Cerita berlatar di … pada …, dengan suasana …" },
-  { nama: "Tema dan alur", pemandu: "Cerita ini bertema …. Alurnya … karena …" },
-  { nama: "Penilaian", pemandu: "Menurutku …, karena …, terbukti dari …. Namun, …" },
-  { nama: "Pilihan kata", pemandu: "Satu kata denotatif dan satu konotatif beserta maknanya." },
-  { nama: "Kesimpulan dan rekomendasi", pemandu: "Secara keseluruhan, legenda ini … cocok dibaca oleh …" },
-];
 
 export default function RuangMenulis() {
   return (
     <Panggung
       pembuka={
         <PageHero warna="api" label="Akhir perjalanan" judul="Ruang Menulis">
-          <p>Tulis resensi Legenda Asal Usul Bojonegoro dengan pendapatmu sendiri.</p>
+          <p>Tulis resensi Legenda Asal Usul Bojonegoro terlebih dahulu, lalu periksa dengan checklist sebelum mengirim.</p>
           <div className="mt-6">
             <TombolBacaUlang />
           </div>
@@ -39,46 +28,52 @@ export default function RuangMenulis() {
           "Yang diisi",
           "Yang akan kalian isi",
           <>
-            <p>Form resensi mengikuti lembar penilaian di Subbab E. Setiap kolom punya kalimat pemandu.</p>
+            <p>
+              Formulir resensi terdiri atas 8 bagian sesuai lembar penilaian di Subbab E. Identitasmu terhubung otomatis
+              dari akun siswa.
+            </p>
             <Kisi>
-              {kolom.map((k, i) => (
-                <Reveal key={k.nama} jeda={(i % 3) * 0.05} className="h-full">
+              {kolomResensi.map((k, i) => (
+                <Reveal key={k.kunci} jeda={(i % 3) * 0.05} className="h-full">
                   <div className="kaca-tipis h-full rounded-2xl p-5">
-                    <span className="label-kecil text-api">Kolom {i + 1}</span>
+                    <span className="label-kecil text-api">Bagian {i + 1}</span>
                     <span className="mt-1 block font-serif text-xl">{k.nama}</span>
-                    {k.pemandu ? <span className="mt-1 block text-[15px] italic text-redup">{k.pemandu}</span> : null}
+                    <span className="mt-1 block text-[15px] italic text-redup">{k.pemandu}</span>
                   </div>
                 </Reveal>
               ))}
             </Kisi>
           </>,
-          { kolom: "sm:grid-cols-2 lg:grid-cols-3" },
-        ),
-        bab(
-          "checklist",
-          "Checklist",
-          "Checklist sebelum mengirim",
-          <>
-            <p>Baca ulang tulisanmu. Nyalakan semua api sebelum menekan Kirim.</p>
-            <ChecklistApi />
-          </>,
+          { kolom: "sm:grid-cols-2 lg:grid-cols-4" },
         ),
         bab(
           "form-resensi",
-          "Form resensi",
-          "Form resensi",
+          "Tulis resensi",
+          "Formulir resensi",
+          <FormResensi />,
+        ),
+        bab(
+          "checklist",
+          "Checklist & Kirim",
+          "Checklist sebelum mengirim",
           <>
-            <FormLatihan url={formResensi} judul="Form Resensi" tinggi={1400} />
+            <p>Baca ulang tulisan yang sudah kalian buat. Nyalakan semua api sebelum menekan Kirim Resensi.</p>
+            <ChecklistKirimResensi />
             <Kotak warna="sungai" judul="Setelah mengirim">
               <p>
-                Guru membaca resensimu lewat Google Sheets, lalu memberi komentar di kelas. Tidak ada skor otomatis untuk
-                resensi.
+                Resensi yang memuat 8 unsur langsung mendapat nilai 85 (sangat baik). Pengajar dapat mengubah nilai itu lewat
+                rubrik dan menambahkan komentar. Lihat hasilnya di halaman Nilai.
               </p>
+              <Link href="/nilai" className="tombol tombol-kaca mt-3 min-h-11 text-sm">
+                Buka Halaman Nilai
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
             </Kotak>
           </>,
         ),
       ]}
       sebelum={{ href: "/materi/e", label: "Subbab E" }}
+      sesudah={{ href: "/nilai", label: "Nilai Saya" }}
     />
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { BookOpen, Check, Pause } from "lucide-react";
+import { Award, BookA, BookOpen, Pause } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 
@@ -13,10 +13,16 @@ const tombol = [
     hasil: "Panel legenda terbuka dari samping. Kalian bisa membaca ulang tanpa meninggalkan subbab. Tutup dengan tombol X atau Esc.",
   },
   {
-    id: "selesai",
-    ikon: Check,
-    label: "Tandai Selesai",
-    hasil: "Lentera subbab itu menyala di sungai dan perahu bergeser di peta Materi. Progres tersimpan di HP atau laptop ini.",
+    id: "glosarium",
+    ikon: BookA,
+    label: "Glosarium",
+    hasil: "Daftar arti istilah penting terbuka dari samping. Ketik kata yang dicari, misalnya kohesi. Tombolnya ada di bagian atas setiap halaman.",
+  },
+  {
+    id: "nilai",
+    ikon: Award,
+    label: "Kuis & Lentera Otomatis",
+    hasil: "Setelah mengirim latihan pilihan ganda di akhir subbab, skor dan pembahasan langsung muncul dan lentera di sungai menyala otomatis.",
   },
   {
     id: "jeda",

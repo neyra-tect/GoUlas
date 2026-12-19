@@ -2,6 +2,7 @@
 
 import { MotionConfig } from "motion/react";
 import { useEffect } from "react";
+import { useLayanan } from "@/lib/layanan-frontend";
 import { useGoUlas } from "@/lib/store";
 import { useTema } from "@/lib/tema";
 
@@ -10,6 +11,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     useGoUlas.persist.rehydrate();
+    void useLayanan.getState().muat();
     useTema.getState().mulai();
   }, []);
 

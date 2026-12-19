@@ -2,18 +2,17 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, LogIn } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { KartuTilt } from "./interaktif/kartu-tilt";
 import { proyeksiLentera, useDunia } from "@/lib/dunia";
-import { useGoUlas, useSudahTerbaca } from "@/lib/store";
+import { skorTerbaikKuis, useLayananTerbaca, useProgresSiswa, useSiswaAktif } from "@/lib/layanan-frontend";
 import { daftarSubbab, ringkasSubbab, warnaKelas, type SubbabId } from "@/lib/subbab";
 import { cn } from "@/lib/cn";
 
 function useSelesai() {
-  const terbaca = useSudahTerbaca();
-  const selesai = useGoUlas((s) => s.selesai);
-  return daftarSubbab.map((s) => terbaca && Boolean(selesai[s.id]));
+  const selesai = useProgresSiswa();
+  return daftarSubbab.map((s) => Boolean(selesai[s.id]));
 }
 
 function kalimatKemajuan(jumlah: number) {
@@ -29,6 +28,8 @@ function kalimatKemajuan(jumlah: number) {
 export function PetaHero() {
   const selesai = useSelesai();
   const jumlah = selesai.filter(Boolean).length;
+  const terbaca = useLayananTerbaca();
+  const aktif = useSiswaAktif();
   const siap = useDunia((s) => s.siap);
   const sorot = useDunia((s) => s.sorot);
   const label = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -128,6 +129,14 @@ export function PetaHero() {
             {kalimatKemajuan(jumlah)}
           </p>
         </div>
+        {terbaca && !aktif ? (
+          <div className="mt-4">
+            <Link href="/masuk" className="tombol tombol-kaca min-h-11 text-sm">
+              <LogIn className="size-4 text-emas" aria-hidden="true" />
+              Masuk dengan Nama & Sekolah agar progresmu tersimpan
+            </Link>
+          </div>
+        ) : null}
       </div>
     </>
   );
@@ -139,11 +148,13 @@ export function PetaHero() {
  */
 export function KartuPerhentian({ id }: { id: SubbabId }) {
   const selesai = useSelesai();
+  const aktif = useSiswaAktif();
   const berikut = selesai.findIndex((s) => !s);
   const i = daftarSubbab.findIndex((s) => s.id === id);
   const s = daftarSubbab[i];
   const w = warnaKelas[s.warna];
   const utama = i === berikut;
+  const skor = aktif ? skorTerbaikKuis(aktif, id) : null;
   return (
     <KartuTilt className="h-full rounded-3xl">
       <Link
@@ -165,7 +176,7 @@ export function KartuPerhentian({ id }: { id: SubbabId }) {
             )}
           >
             {selesai[i] ? <Check className="size-3.5" aria-hidden="true" /> : null}
-            {selesai[i] ? "Selesai" : "Belum"}
+            {selesai[i] ? (skor !== null ? `Skor ${skor}` : "Selesai") : "Belum"}
           </span>
         </span>
         <span className="mt-4 font-serif text-xl leading-snug [overflow-wrap:anywhere] lg:text-lg">{s.judul}</span>

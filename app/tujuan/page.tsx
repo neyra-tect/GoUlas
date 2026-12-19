@@ -44,7 +44,6 @@ export default function Tujuan() {
           </>,
         ),
       ]}
-      sebelum={{ href: "/petunjuk", label: "Petunjuk" }}
       sesudah={{ href: "/materi", label: "Peta Materi" }}
     />
   );

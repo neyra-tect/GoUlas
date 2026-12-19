@@ -47,6 +47,9 @@ export const semuaPose: NamaPose[] = [
   "tujuan",
   "profil",
   "ruang-menulis",
+  "masuk",
+  "nilai",
+  "guru",
   "lentera-a",
   "lentera-b",
   "lentera-c",
@@ -80,6 +83,12 @@ export function hitungPose(nama: NamaPose, aspek: number): Pose {
       return { posisi: v(46, 18, 4), lihat: v(-20, 7, -90) };
     case "profil":
       return { posisi: v(-36, 24, 30), lihat: v(10, 4, -60) };
+    case "masuk":
+      return { posisi: v(-12, 12, 34), lihat: v(14, 3, 10) };
+    case "nilai":
+      return { posisi: v(28, 22, 36), lihat: v(-8, 4, -40) };
+    case "guru":
+      return { posisi: v(-20, 32, 42), lihat: v(0, 2, -35) };
     case "ruang-menulis":
       return tegak
         ? { posisi: F.clone().add(v(-3, 7, 24)), lihat: F.clone().add(v(0, -7, 0)) }

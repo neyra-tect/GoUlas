@@ -13,6 +13,9 @@ export type NamaPose =
   | "tujuan"
   | "profil"
   | "ruang-menulis"
+  | "masuk"
+  | "nilai"
+  | "guru"
   | `lentera-${SubbabId}`;
 
 type DuniaState = {
@@ -46,6 +49,10 @@ export function namaPose(pathname: string): NamaPose {
   if (pathname.startsWith("/tujuan")) return "tujuan";
   if (pathname.startsWith("/profil")) return "profil";
   if (pathname.startsWith("/ruang-menulis")) return "ruang-menulis";
+  /* Daftar dan Masuk satu alur akun, jadi kamera memakai sudut yang sama. */
+  if (pathname.startsWith("/masuk") || pathname.startsWith("/daftar")) return "masuk";
+  if (pathname.startsWith("/nilai")) return "nilai";
+  if (pathname.startsWith("/guru")) return "guru";
   return "beranda";
 }
 

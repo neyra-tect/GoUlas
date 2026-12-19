@@ -75,6 +75,11 @@ export default function Profil() {
                 "Saduran",
                 "Diringkas dan disesuaikan untuk siswa SMP. Adegan mencubit dihilangkan dan peristiwa mati obong diceritakan singkat. Alur dan amanat tetap.",
               ],
+              ["Penyadur", `${pengembang.nama} (peneliti), untuk media pembelajaran GoUlas`],
+              [
+                "Catatan",
+                "Legenda adalah cerita rakyat dari tradisi lisan. Penjelasan asal nama Bojonegoro dalam legenda ini adalah kisah menurut masyarakat dan tidak sama dengan catatan sejarah.",
+              ],
             ]}
           />,
         ),
@@ -95,6 +100,42 @@ export default function Profil() {
                   className="text-emas underline underline-offset-4 hover:text-krem"
                 >
                   https://budaya-indonesia.org/Legenda-Asal-Usul-Bojonegoro
+                </a>
+              </span>,
+              <span key="eyd" className="[overflow-wrap:anywhere]">
+                Badan Pengembangan dan Pembinaan Bahasa. (2022).{" "}
+                <i>Ejaan Bahasa Indonesia yang Disempurnakan (EYD) Edisi V</i>. Kemendikbudristek.{" "}
+                <a
+                  href="https://ejaan.kemdikbud.go.id/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emas underline underline-offset-4 hover:text-krem"
+                >
+                  https://ejaan.kemdikbud.go.id/
+                </a>
+              </span>,
+              <span key="kbbi" className="[overflow-wrap:anywhere]">
+                Badan Pengembangan dan Pembinaan Bahasa. <i>Kamus Besar Bahasa Indonesia (KBBI) Daring</i>.
+                Kemendikbudristek.{" "}
+                <a
+                  href="https://kbbi.kemdikbud.go.id/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emas underline underline-offset-4 hover:text-krem"
+                >
+                  https://kbbi.kemdikbud.go.id/
+                </a>
+              </span>,
+              <span key="pemkab" className="[overflow-wrap:anywhere]">
+                Pemerintah Kabupaten Bojonegoro.{" "}
+                <i>Sejarah Bojonegoro (rujukan pembeda antara legenda dan catatan sejarah daerah)</i>.{" "}
+                <a
+                  href="https://bojonegorokab.go.id/profile/sejarah-1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emas underline underline-offset-4 hover:text-krem"
+                >
+                  https://bojonegorokab.go.id/profile/sejarah-1
                 </a>
               </span>,
             ]}

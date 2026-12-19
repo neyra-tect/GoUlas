@@ -26,7 +26,6 @@ export default function Materi() {
           { kolom: "sm:grid-cols-2 lg:grid-cols-5" },
         ),
       ]}
-      sebelum={{ href: "/tujuan", label: "Tujuan" }}
       sesudah={{ href: "/materi/a", label: "Subbab A" }}
     />
   );

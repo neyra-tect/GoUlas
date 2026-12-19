@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { PetikUnsur } from "@/components/interaktif/petik-unsur";
+import { TombolBacaUlang } from "@/components/legenda";
 import { SubbabShell } from "@/components/subbab-shell";
+import { JawabanTantangan } from "@/components/tantangan";
 import { Daftar, Kotak, Tabel } from "@/components/ui";
 
 export const metadata: Metadata = { title: "B. Menemukan Unsur Karya Fiksi" };
@@ -47,6 +49,11 @@ export default function SubbabB() {
             Tema adalah gagasan pokok yang mendasari cerita. Amanat adalah pesan yang ingin disampaikan penulis kepada
             pembaca. Untuk menemukan tema, temukan masalah utama, tanyakan “Cerita ini sebenarnya berbicara tentang
             apa?”, lalu rumuskan jawabannya dalam satu atau dua kata.
+          </p>
+          <p>
+            <strong>Contoh sederhana:</strong> Dalam cerita tentang anak yang mengembalikan dompet temuan, temanya adalah
+            kejujuran, sedangkan amanatnya adalah “kita harus berkata dan bertindak jujur.” Jadi, tema berupa gagasan
+            pokok, sedangkan amanat berupa pesan yang dapat kita ambil.
           </p>
           <h3 className="pt-4 font-serif text-2xl font-medium">4. Alur</h3>
           <p>Alur adalah rangkaian peristiwa dari awal sampai akhir.</p>
@@ -116,8 +123,29 @@ export default function SubbabB() {
             </p>
             <p>
               <strong>Amanat:</strong> kejujuran dan kesetiaan patut dihargai. Keinginan yang dipaksakan tanpa memikirkan
-              akibatnya bisa berujung pada keputusan yang berat, jadi bicarakanlah masalah dengan hati tenang.
+              akibatnya dapat berujung pada keputusan yang berat. Karena itu, kita sebaiknya membicarakan masalah dengan
+              hati tenang dan mau mendengarkan nasihat.
             </p>
+          </Kotak>
+          <Kotak warna="lampu" judul="Membaca peristiwa mati obong dengan kritis">
+            <p>
+              Dalam legenda, Dewi Setyowati memilih mati obong (masuk ke dalam api) untuk menunjukkan kesetiaannya.
+              Peristiwa ini adalah bagian dari alur cerita yang menggambarkan cara berpikir dan nilai dalam kisah lama yang
+              dituturkan turun-temurun. Peristiwa ini bukan perilaku yang patut ditiru.
+            </p>
+            <p>
+              Dari legenda ini kita dapat mengambil nilai kesetiaan, kejujuran, dan keteguhan hati. Namun, menyakiti diri
+              sendiri bukan cara menunjukkan kesetiaan dan bukan cara menyelesaikan masalah. Pada masa kini, kesetiaan
+              ditunjukkan lewat sikap saling menghargai, jujur, dan mau berbicara dengan baik. Jika kalian sedang sangat
+              sedih atau tertekan, ceritakan kepada orang tua, pengajar, atau orang dewasa yang kalian percaya.
+            </p>
+            <div className="border-t border-kabut/12 pt-3">
+              <p className="font-bold">Renungkan</p>
+              <ul className="mt-1 list-disc space-y-1 pl-5 marker:text-emas">
+                <li>Nilai apa dalam legenda ini yang masih relevan bagi kehidupan kalian sekarang?</li>
+                <li>Tindakan apa yang hanya pantas dibaca sebagai bagian cerita dan tidak perlu ditiru? Mengapa?</li>
+              </ul>
+            </div>
           </Kotak>
           <h3 className="pt-4 font-serif text-2xl font-medium">Alur</h3>
           <Tabel
@@ -130,7 +158,7 @@ export default function SubbabB() {
                 "Anglingdarma bertemu Dewi Setyowati, lalu bertarung dengan Batikmadrim; kemudian Setyowati meminta diajari bahasa binatang",
               ],
               ["Klimaks", "Setyowati bersikeras dengan keputusannya, meski telah dinasihati"],
-              ["Penyelesaian", "Anglingdarma menyebutnya Ibu Negara atau Bojonegara, asal nama Bojonegoro"],
+              ["Penyelesaian", "Menurut legenda, Anglingdarma menyebutnya Ibu Negara atau Bojonegara, yang dipercaya sebagai asal nama Bojonegoro"],
             ]}
           />
           <p>
@@ -140,12 +168,26 @@ export default function SubbabB() {
       }
       judulCoba="Ayo Mencoba: Petik Unsur"
       coba={<PetikUnsur />}
+      tantangan={
+        <>
+          <p>
+            Pilih satu tokoh selain Anglingdarma. Tulis satu sifat tokoh itu, lalu cari satu kalimat dalam legenda yang
+            menjadi buktinya. Gunakan salah satu cara menemukan watak: penjelasan penulis, ucapan tokoh, perbuatan tokoh,
+            atau pendapat tokoh lain.
+          </p>
+          <div>
+            <TombolBacaUlang />
+          </div>
+          <JawabanTantangan id="b" pemandu="Tokoh … bersifat …, terbukti dari kalimat “…”." />
+        </>
+      }
       rangkuman={[
         "Unsur intrinsik karya fiksi meliputi tokoh dan penokohan, latar, tema dan amanat, serta alur.",
         "Watak tokoh dapat ditemukan lewat penjelasan penulis, ucapan, perbuatan, dan pendapat tokoh lain.",
         "Latar terdiri atas tempat, waktu, dan suasana.",
         "Alur terdiri atas perkenalan, konflik, klimaks, dan penyelesaian.",
         "Legenda Asal Usul Bojonegoro bertema kesetiaan dan pengorbanan, dengan alur maju.",
+        "Peristiwa mati obong dibaca sebagai bagian dari cerita legenda, bukan perilaku yang patut ditiru.",
       ]}
     />
   );

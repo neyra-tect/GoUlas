@@ -8,11 +8,19 @@ import { checklistRevisi } from "@/lib/subbab";
 import { cn } from "@/lib/cn";
 
 /* Setiap butir yang dicentang menyalakan satu nyala api. Centang disimpan di peramban. */
-export function ChecklistApi() {
+export function ChecklistApi({
+  terkunci = false,
+  pesanKunci,
+  pesanPenuh = "Api Kayangan Api menyala penuh. Resensimu siap dikirim.",
+}: {
+  terkunci?: boolean;
+  pesanKunci?: string;
+  pesanPenuh?: string;
+}) {
   const terbaca = useSudahTerbaca();
   const tersimpan = useGoUlas((s) => s.checklist);
   const centang = useGoUlas((s) => s.centang);
-  const isi = terbaca ? tersimpan : checklistRevisi.map(() => false);
+  const isi = terbaca && !terkunci ? tersimpan : checklistRevisi.map(() => false);
   const jumlah = isi.filter(Boolean).length;
   const penuh = jumlah === checklistRevisi.length;
 
@@ -54,9 +62,11 @@ export function ChecklistApi() {
           ))}
         </div>
         <p className="relative mt-3 text-center font-semibold" aria-live="polite">
-          {penuh
-            ? "Api Kayangan Api menyala penuh. Resensimu siap dikirim."
-            : `${jumlah} dari ${checklistRevisi.length} nyala menyala`}
+          {terkunci
+            ? pesanKunci ?? "Tulis dan lengkapi resensimu terlebih dahulu untuk membuka checklist."
+            : penuh
+              ? pesanPenuh
+              : `${jumlah} dari ${checklistRevisi.length} nyala menyala`}
         </p>
       </div>
 
@@ -65,11 +75,21 @@ export function ChecklistApi() {
           <li key={butir}>
             <label
               className={cn(
-                "flex min-h-13 cursor-pointer items-center gap-3 rounded-2xl border px-4 py-2.5 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-emas",
-                isi[i] ? "border-api/40 bg-api/10" : "border-kabut/12 bg-kabut/4 hover:border-kabut/25",
+                "flex min-h-13 items-center gap-3 rounded-2xl border px-4 py-2.5 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-emas",
+                terkunci
+                  ? "cursor-not-allowed border-kabut/10 bg-kabut/2 opacity-60"
+                  : isi[i]
+                    ? "cursor-pointer border-api/40 bg-api/10"
+                    : "cursor-pointer border-kabut/12 bg-kabut/4 hover:border-kabut/25",
               )}
             >
-              <input type="checkbox" className="peer sr-only" checked={isi[i]} onChange={() => centang(i)} />
+              <input
+                type="checkbox"
+                disabled={terkunci}
+                className="peer sr-only"
+                checked={isi[i]}
+                onChange={() => centang(i)}
+              />
               <span
                 aria-hidden="true"
                 className={cn(

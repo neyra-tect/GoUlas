@@ -1,7 +1,8 @@
 "use client";
 
 import { Check, Clock, Moon, Sun, Sunset } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId } from "react";
+import { usePopover } from "@/lib/pakai-popover";
 import { temaJam, useTema, type Tema } from "@/lib/tema";
 import { cn } from "@/lib/cn";
 
@@ -10,25 +11,8 @@ const namaTema: Record<Tema, string> = { siang: "Siang", sore: "Sore", malam: "M
 /* Pemilih tema di header. Bawaannya mengikuti jam perangkat; pilihan siswa disimpan di perangkat ini. */
 export function PilihTema({ className }: { className?: string }) {
   const { pilihan, tema, siap, atur } = useTema();
-  const [buka, setBuka] = useState(false);
-  const wadah = useRef<HTMLDivElement>(null);
+  const { buka, setBuka, wadah } = usePopover();
   const idPanel = useId();
-
-  useEffect(() => {
-    if (!buka) return;
-    const luar = (e: PointerEvent) => {
-      if (!wadah.current?.contains(e.target as Node)) setBuka(false);
-    };
-    const tekan = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setBuka(false);
-    };
-    document.addEventListener("pointerdown", luar);
-    document.addEventListener("keydown", tekan);
-    return () => {
-      document.removeEventListener("pointerdown", luar);
-      document.removeEventListener("keydown", tekan);
-    };
-  }, [buka]);
 
   const pilih = (p: Tema | null) => {
     atur(p);
@@ -49,8 +33,9 @@ export function PilihTema({ className }: { className?: string }) {
         type="button"
         aria-expanded={buka}
         aria-controls={idPanel}
+        title="Ganti tema"
         onClick={() => setBuka((b) => !b)}
-        className="inline-flex size-11 items-center justify-center rounded-full border border-kabut/12 text-krem transition-colors hover:border-kabut/30"
+        className="inline-flex size-11 items-center justify-center rounded-full text-krem transition-colors hover:bg-kabut/8"
       >
         <span className="sr-only">{siap ? `Tema tampilan: ${namaTema[tema]}. Ganti tema` : "Ganti tema"}</span>
         {/* Ikon dipilih oleh CSS dari atribut data-tema, jadi sudah benar sejak halaman pertama digambar. */}
@@ -64,7 +49,7 @@ export function PilihTema({ className }: { className?: string }) {
           id={idPanel}
           role="group"
           aria-label="Pilih tema"
-          className="kaca-pekat absolute right-0 top-full z-50 mt-2 w-56 rounded-3xl p-1.5"
+          className="kaca-pekat absolute right-0 bg-(--pekat-pekat) top-full z-50 mt-4 w-56 rounded-3xl p-1.5"
         >
           {opsi.map(({ nilai, label, Ikon: I, ket }) => {
             const dipilih = pilihan === nilai;

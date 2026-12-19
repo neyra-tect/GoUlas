@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { RangkaiPenilaian } from "@/components/interaktif/rangkai-penilaian";
+import { TombolBacaUlang } from "@/components/legenda";
 import { SubbabShell } from "@/components/subbab-shell";
+import { JawabanTantangan } from "@/components/tantangan";
 import { Kotak, Tabel } from "@/components/ui";
 
 export const metadata: Metadata = { title: "C. Melakukan Penilaian terhadap Karya Fiksi" };
@@ -25,7 +27,7 @@ const penilaian = [
     lebih:
       "Tema kesetiaan dan pengorbanan dapat dipahami dengan jelas. Seluruh peristiwa mengarah pada penamaan Bojonegara sebagai kekasih yang setia.",
     kurang:
-      "Karena ceritanya legenda, pesan tentang pengorbanan perlu dipahami dengan hati-hati. Pembaca perlu membedakan kisah dalam legenda dengan cara menyelesaikan masalah di kehidupan nyata, yaitu dengan berbicara, mendengarkan nasihat, dan berpikir jernih.",
+      "Karena ceritanya legenda, peristiwa mati obong perlu dipahami sebagai bagian dari kisah, bukan teladan. Pembaca perlu membedakan kisah dalam legenda dengan cara menyelesaikan masalah di kehidupan nyata, yaitu dengan berbicara, mendengarkan nasihat, dan berpikir jernih.",
   },
   {
     unsur: "Alur",
@@ -49,7 +51,8 @@ export default function SubbabC() {
           Biasanya setelah membaca cerita, kita langsung punya kesan: “Bagus!” atau “Kurang menarik.” Tetapi sebuah
           penilaian akan lebih meyakinkan kalau disertai alasan. Cobalah bertanya pada diri sendiri, “Apa yang membuat
           cerita ini bagus, atau kurang bagus?” Jawabannya dapat kalian temukan dengan mengamati unsur-unsur cerita yang
-          sudah dipelajari pada subbab B.
+          sudah dipelajari pada subbab B. Penilaian yang kalian latih di sini akan menjadi isi bagian penilaian pada
+          resensi di Subbab E.
         </p>
       }
       penjelasan={
@@ -94,7 +97,51 @@ export default function SubbabC() {
             <p>
               Kita menilai cara penulis menyajikan cerita, bukan membenarkan atau menyalahkan keputusan tokoh. Kita boleh
               membahas apakah keputusan tokoh digambarkan dengan alasan yang jelas, tetapi tidak menjadikannya contoh
-              perilaku yang ditiru.
+              perilaku yang ditiru. Peristiwa mati obong dalam legenda adalah bagian dari kisah, bukan perilaku yang patut
+              ditiru.
+            </p>
+          </Kotak>
+          <h3 className="pt-4 font-serif text-2xl font-medium">Mengembangkan pendapat menjadi paragraf</h3>
+          <p>
+            Satu kalimat penilaian dapat dikembangkan menjadi satu paragraf. Paragraf yang baik berisi pendapat sebagai
+            kalimat utama, alasan dan bukti sebagai kalimat penjelas, serta akibat atau simpulan sebagai penutup.
+          </p>
+          <Tabel
+            caption="Contoh pengembangan (unsur tokoh)"
+            kepala={["Bagian paragraf", "Isi"]}
+            baris={[
+              ["Pendapat (kalimat utama)", "Menurutku, latar belakang Dewi Setyowati kurang digambarkan secara rinci."],
+              ["Alasan", "Penulis hanya menyebutkan bahwa ia putri seorang resi dan kakak Batikmadrim."],
+              [
+                "Bukti dari teks",
+                "Sifat keras pendiriannya baru terlihat menjelang akhir cerita: “Anglingdarma berulang kali menasihatinya, tetapi pendiriannya tidak berubah.”",
+              ],
+              [
+                "Akibat dan penutup",
+                "Pembaca sulit memahami alasan keputusannya. Cerita akan lebih meyakinkan jika sifatnya diperlihatkan sejak awal.",
+              ],
+            ]}
+          />
+          <Kotak warna="api" judul="Paragraf utuh dari catatan di atas">
+            <p>
+              Menurutku, latar belakang Dewi Setyowati dalam legenda ini kurang digambarkan secara rinci. Penulis hanya
+              menyebutkan bahwa ia putri seorang resi dan kakak Batikmadrim. <strong>Selain itu</strong>, sifat keras
+              pendiriannya baru terlihat menjelang akhir cerita, terbukti dari kalimat “Anglingdarma berulang kali
+              menasihatinya, tetapi pendiriannya tidak berubah.” <strong>Akibatnya</strong>, pembaca sulit memahami alasan
+              di balik keputusannya. <strong>Oleh karena itu</strong>, cerita akan lebih meyakinkan jika sifat Dewi
+              Setyowati diperlihatkan sejak awal.
+            </p>
+            <p className="text-sm text-redup">
+              Perhatikan kata penghubung yang dicetak tebal. Kata-kata itu membuat gagasan mengalir dan akan kalian
+              pelajari lebih lanjut di Subbab E.
+            </p>
+          </Kotak>
+          <Kotak warna="sungai" judul="Contoh lain (unsur latar)">
+            <p>
+              Menurutku, latar tempat dalam legenda ini jelas, karena penulis menyebut Kerajaan Malowopati di utara
+              Pegunungan Kendeng, terbukti dari kalimat “berdiri sebuah kerajaan bernama Malowopati.”{" "}
+              <strong>Namun</strong>, suasananya belum digambarkan dengan pancaindra. <strong>Akibatnya</strong>, pembaca
+              sulit membayangkan suara dan pemandangan di kerajaan itu.
             </p>
           </Kotak>
         </>
@@ -123,12 +170,26 @@ export default function SubbabC() {
       }
       judulCoba="Ayo Mencoba: Rangkai Penilaian"
       coba={<RangkaiPenilaian />}
+      tantangan={
+        <>
+          <p>
+            Pilih satu unsur selain tokoh dan alur (latar atau tema). Tulis satu kalimat penilaian dengan pola Menurutku …,
+            karena …, terbukti dari …. Lalu kembangkan menjadi satu paragraf pendek (tiga sampai lima kalimat) dengan kata
+            penghubung yang tepat.
+          </p>
+          <div>
+            <TombolBacaUlang />
+          </div>
+          <JawabanTantangan id="c" baris={7} pemandu="Menurutku, latar … karena …, terbukti dari …." />
+        </>
+      }
       rangkuman={[
         "Menilai karya fiksi berarti mengamati kelengkapan informasi dan cara penyajiannya.",
         "Penilaian yang baik berisi pendapat, alasan, dan bukti dari teks.",
         "Unsur yang dinilai meliputi tokoh, latar, tema, dan alur.",
         "Kita menilai cara penulis menyajikan cerita, bukan membenarkan atau menyalahkan keputusan tokoh.",
         "Setiap cerita memiliki kelebihan dan kekurangan yang dapat diuraikan dengan alasan.",
+        "Satu penilaian dapat dikembangkan menjadi paragraf yang terdiri atas pendapat, alasan, bukti, dan penutup.",
       ]}
     />
   );

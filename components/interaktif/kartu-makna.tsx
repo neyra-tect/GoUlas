@@ -9,20 +9,20 @@ const kartu = [
   {
     kata: "hati",
     kalimat: "“Dalam hatinya ia berjanji …”",
-    denotatif: "bagian tubuh di rongga perut",
-    konotatif: "di dalam batin, pikiran, dan perasaannya",
+    denotatif: "organ tubuh di rongga perut",
+    konotatif: "batin atau perasaan",
   },
   {
     kata: "berat hati",
     kalimat: "“Dengan berat hati, Anglingdarma mengizinkan …”",
-    denotatif: "berat: bobotnya besar; hati: bagian tubuh",
-    konotatif: "enggan atau terpaksa",
+    denotatif: "arti tiap kata: berat (bobotnya besar) dan hati (organ tubuh)",
+    konotatif: "enggan atau tidak rela (ungkapan)",
   },
   {
     kata: "Ibu Negara",
     kalimat: "Anglingdarma menyebutnya “Ibu Negara”.",
-    denotatif: "istri kepala negara",
-    konotatif: "perempuan setia yang dihormati karena kesetiaannya",
+    denotatif: "istri pemimpin negara",
+    konotatif: "sebutan kehormatan bagi istri yang setia (makna dalam cerita)",
   },
 ];
 
@@ -82,8 +82,8 @@ function Bojonegara() {
         <span className="sr-only">{belah ? "Satukan kata Bojonegara" : "Belah kata Bojonegara"}</span>
         {(
           [
-            { kata: "Bojo", arti: "pasangan hidup", warna: "text-jati", pil: "bg-jati", arah: -1 },
-            { kata: "negara", arti: "negara", warna: "text-sungai", pil: "bg-sungai", arah: 1 },
+            { kata: "Bojo", arti: "pasangan hidup (Jawa)", warna: "text-jati", pil: "bg-jati", arah: -1 },
+            { kata: "negara", arti: "wilayah atau kerajaan", warna: "text-sungai", pil: "bg-sungai", arah: 1 },
           ] as const
         ).map((b) => (
           <motion.span
@@ -114,8 +114,9 @@ function Bojonegara() {
       <div aria-live="polite" className="mt-2 text-center">
         {belah ? (
           <p>
-            Denotatif: <strong>pasangan hidup negara</strong>. Konotatif dalam cerita:{" "}
-            <strong className="text-emas">kekasih yang setia</strong>. Dari sebutan inilah nama Bojonegoro dikenal.
+            Makna lugas: <strong>pasangan hidup negara</strong>. Makna dalam cerita:{" "}
+            <strong className="text-emas">kekasih yang setia</strong>, sebutan kehormatan dari Anglingdarma untuk Dewi
+            Setyowati. Menurut legenda, dari sebutan inilah nama Bojonegoro dikenal.
           </p>
         ) : (
           <p className="font-semibold text-redup">Ketuk kata Bojonegara untuk membelahnya.</p>

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import type { Dunia, Keadaan } from "./adegan";
 import { bolehSentuhDunia, daftarkanProyektor, namaPose, useDunia } from "@/lib/dunia";
+import { useProgresSiswa } from "@/lib/layanan-frontend";
 import { useGoUlas, useSudahTerbaca } from "@/lib/store";
 import { useTema, type Tema } from "@/lib/tema";
 import { daftarSubbab } from "@/lib/subbab";
@@ -25,7 +26,7 @@ export function DuniaLatar() {
 
   const terbaca = useSudahTerbaca();
   const jeda = useGoUlas((s) => s.jedaAnimasi);
-  const selesaiMap = useGoUlas((s) => s.selesai);
+  const selesaiMap = useProgresSiswa();
   const kurang = useReducedMotion();
   const diam = (terbaca && jeda) || kurang === true;
 
@@ -34,7 +35,7 @@ export function DuniaLatar() {
   const siap = useDunia((s) => s.siap);
 
   const pose = namaPose(pathname);
-  const selesai = daftarSubbab.map((s) => terbaca && Boolean(selesaiMap[s.id]));
+  const selesai = daftarSubbab.map((s) => Boolean(selesaiMap[s.id]));
   const kunciSelesai = selesai.join();
 
   const poseRef = useRef(pose);

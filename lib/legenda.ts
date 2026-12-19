@@ -1,7 +1,7 @@
 export const judulLegenda = "Legenda Asal Usul Bojonegoro";
 
 export const sumberLegenda =
-  "Disadur dari Legenda Asal Usul Bojonegoro, Perpustakaan Digital Budaya Indonesia";
+  "Disadur dari “Legenda Asal Usul Bojonegoro”, diunggah oleh Deni Andrian pada 10 Juli 2018 di Perpustakaan Digital Budaya Indonesia, budaya-indonesia.org.";
 
 /* Saduran untuk siswa SMP, sama dengan teks di Materi Subbab A. */
 export const paragrafLegenda = [

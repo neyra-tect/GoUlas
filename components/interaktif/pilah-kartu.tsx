@@ -11,7 +11,7 @@ const kartu: { teks: string; jawab: Jenis; alasan: string }[] = [
   {
     teks: "Legenda Asal Usul Bojonegoro",
     jawab: "Fiksi",
-    alasan: "Legenda adalah cerita rakyat yang isinya tidak dapat dibuktikan sebagai fakta sejarah.",
+    alasan: "Legenda adalah cerita rakyat yang dibaca sebagai cerita rekaan. Kebenaran peristiwanya tidak dapat dibuktikan secara sejarah.",
   },
   { teks: "Biografi seorang tokoh", jawab: "Nonfiksi", alasan: "Biografi ditulis dari fakta dan data nyata." },
   {

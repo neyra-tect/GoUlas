@@ -9,17 +9,8 @@ export type Subbab = {
   judulPendek: string;
   warna: Warna;
   tujuan: string;
-  form: string;
   jumlahSoal: number;
 };
-
-function formId(url: string) {
-  return url.split("?")[0];
-}
-
-export const formResensi = formId(
-  "https://docs.google.com/forms/d/e/1FAIpQLSdHXmdwG0u9kd58gBPqkqbnuvBIocd2_RsyFkA0rTs5S9xsdQ/viewform",
-);
 
 export const daftarSubbab: Subbab[] = [
   {
@@ -30,9 +21,6 @@ export const daftarSubbab: Subbab[] = [
     warna: "sungai",
     tujuan:
       "Kalian dapat menjelaskan pengertian, ciri, dan jenis karya fiksi, termasuk legenda.",
-    form: formId(
-      "https://docs.google.com/forms/d/e/1FAIpQLSfAwgRhWKHUEsl_j1R9EMucA42ZuMe_Odhl1mejqEhtkTLFDA/viewform",
-    ),
     jumlahSoal: 3,
   },
   {
@@ -43,9 +31,6 @@ export const daftarSubbab: Subbab[] = [
     warna: "jati",
     tujuan:
       "Kalian dapat mengidentifikasi unsur intrinsik karya fiksi sastra lokal Bojonegoro.",
-    form: formId(
-      "https://docs.google.com/forms/d/e/1FAIpQLSeWyVxjZZ2UDmndGxPm4svjox34jlJ3aKuuDgt6wAXt-O509A/viewform",
-    ),
     jumlahSoal: 5,
   },
   {
@@ -56,9 +41,6 @@ export const daftarSubbab: Subbab[] = [
     warna: "api",
     tujuan:
       "Kalian dapat menyampaikan pendapat terhadap cerita disertai alasan, serta menilai kelebihan dan kekurangan cerita secara logis dan kritis dengan bukti dari teks.",
-    form: formId(
-      "https://docs.google.com/forms/d/e/1FAIpQLSd65T6vtKZgygJNvndT7ZwNVz9gmzBQqVm64xdWsqRHzPuRAQ/viewform",
-    ),
     jumlahSoal: 4,
   },
   {
@@ -69,9 +51,6 @@ export const daftarSubbab: Subbab[] = [
     warna: "sungai",
     tujuan:
       "Kalian dapat membandingkan dan menggunakan kosakata denotatif, konotatif, dan kiasan dalam karya fiksi dan tulisan kalian.",
-    form: formId(
-      "https://docs.google.com/forms/d/e/1FAIpQLSfsRNjyGsHFLbgsFEuCZGyvbMf5EjVsMYfNW5cfsf6XENSTlg/viewform",
-    ),
     jumlahSoal: 4,
   },
   {
@@ -82,9 +61,6 @@ export const daftarSubbab: Subbab[] = [
     warna: "bata",
     tujuan:
       "Kalian dapat menyusun resensi karya fiksi sastra lokal secara utuh dan merevisinya dengan checklist.",
-    form: formId(
-      "https://docs.google.com/forms/d/e/1FAIpQLScP9UkW-vpvWv_WXA8A0uqBJbn4352SBQb5EV590cp2NBEoiQ/viewform",
-    ),
     jumlahSoal: 4,
   },
 ];
@@ -151,6 +127,6 @@ export const checklistRevisi = [
   "Unsur cerita sudah disebutkan.",
   "Penilaian memuat kelebihan dan kekurangan dengan alasan serta bukti dari teks.",
   "Ada kata atau ungkapan denotatif dan konotatif yang dijelaskan.",
-  "Kalimat runtut, ejaan dan tanda baca sudah diperiksa.",
+  "Kalimat efektif, antarkalimat padu (ada kata penghubung), serta ejaan dan tanda baca sudah diperiksa.",
   "Kesimpulan dan rekomendasi jelas.",
 ];
